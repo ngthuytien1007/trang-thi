@@ -1,0 +1,215 @@
+{
+  "courseId": "vi-for-zh",
+  "uiLang": "zh",
+  "speechLang": "vi-VN",
+  "lessons": [
+    {
+      "id": "bai-1",
+      "title": "第1课：日常问候与礼貌用语 (Chào hỏi cơ bản)",
+      "subtitle": "掌握越南语最常用的打招呼、感谢与道歉表达，注意声调变化",
+      "vocab": [
+        {
+          "target": "Xin chào",
+          "phonetic": "平声 (Ngang) + 玄声 (Huyền)",
+          "meaning": "你好（通用礼貌问候）",
+          "example": "Xin chào, rất vui được gặp bạn.",
+          "examplePhonetic": "平声 / 锐声 / 重声",
+          "exampleMeaning": "你好，很高兴见到你。",
+          "enableWriting": false
+        },
+        {
+          "target": "Cảm ơn",
+          "phonetic": "问声 (Hỏi) + 平声 (Ngang)",
+          "meaning": "谢谢",
+          "example": "Cảm ơn bạn rất nhiều.",
+          "examplePhonetic": "注意 Cảm 的低降转升问声",
+          "exampleMeaning": "非常感谢你。",
+          "enableWriting": false
+        },
+        {
+          "target": "Không có gì",
+          "phonetic": "平声 + 锐声 + 玄声",
+          "meaning": "不客气 / 没什么",
+          "example": "Không có gì, đừng ngại nhé.",
+          "examplePhonetic": "có 为高升锐声",
+          "exampleMeaning": "不客气，别见外。",
+          "enableWriting": false
+        },
+        {
+          "target": "Xin lỗi",
+          "phonetic": "平声 + 跌声 (Ngã)",
+          "meaning": "对不起 / 抱歉",
+          "example": "Xin lỗi, tôi đến muộn.",
+          "examplePhonetic": "lỗi 为喉塞高升跌声",
+          "exampleMeaning": "对不起，我来晚了。",
+          "enableWriting": false
+        },
+        {
+          "target": "Tạm biệt",
+          "phonetic": "重声 (Nặng) + 重声 (Nặng)",
+          "meaning": "再见",
+          "example": "Tạm biệt, hẹn gặp lại!",
+          "examplePhonetic": "两个短促低沉的重声",
+          "exampleMeaning": "再见，回头见！",
+          "enableWriting": false
+        }
+      ],
+      "dialogues": [
+        {
+          "speaker": "A",
+          "text": "Xin chào! Bạn khỏe không?",
+          "phonetic": "问候与询问近况",
+          "translation": "你好！你身体好吗？"
+        },
+        {
+          "speaker": "B",
+          "text": "Chào bạn, tôi khỏe. Cảm ơn bạn!",
+          "phonetic": "回应并表示感谢",
+          "translation": "你好，我很好。谢谢你！"
+        },
+        {
+          "speaker": "A",
+          "text": "Xin lỗi, tôi phải đi bây giờ. Tạm biệt!",
+          "phonetic": "礼貌告别",
+          "translation": "抱歉，我现在得走了。再见！"
+        },
+        {
+          "speaker": "B",
+          "text": "Không có gì. Tạm biệt bạn!",
+          "phonetic": "回应告别",
+          "translation": "没事的。再见！"
+        }
+      ],
+      "quizzes": [
+        {
+          "type": "listening",
+          "question": "听录音，选择正确的中文意思：",
+          "speechText": "Cảm ơn",
+          "options": [
+            "谢谢",
+            "对不起",
+            "你好",
+            "再见"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "listening",
+          "question": "听录音，选出对应的越南语表达：",
+          "speechText": "Xin lỗi",
+          "options": [
+            "Xin chào",
+            "Tạm biệt",
+            "Xin lỗi",
+            "Không có gì"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "listening",
+          "question": "当别人对你说 'Cảm ơn' 时，最自然的回应是：",
+          "speechText": "Không có gì",
+          "options": [
+            "Xin lỗi (对不起)",
+            "Không có gì (不客气)",
+            "Tạm biệt (再见)",
+            "Xin chào (你好)"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "reading",
+          "question": "越南语 'Tạm biệt' 的中文意思是？",
+          "promptText": "Tạm biệt",
+          "options": [
+            "你好",
+            "谢谢",
+            "请进",
+            "再见"
+          ],
+          "answerIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "bai-2",
+      "title": "第2课：咖啡馆点单与问价 (Gọi đồ uống & Hỏi giá)",
+      "subtitle": "在越南街头咖啡馆点一杯冰奶咖啡并询问价格",
+      "vocab": [
+        {
+          "target": "Cà phê sữa đá",
+          "phonetic": "玄声 + 平声 + 跌声 + 锐声",
+          "meaning": "越南冰炼乳咖啡",
+          "example": "Cho tôi một ly cà phê sữa đá.",
+          "examplePhonetic": "点单高频短语",
+          "exampleMeaning": "请给我一杯冰奶咖啡。",
+          "enableWriting": false
+        },
+        {
+          "target": "Bao nhiêu tiền?",
+          "phonetic": "平声 + 平声 + 玄声",
+          "meaning": "多少钱？",
+          "example": "Ly này bao nhiêu tiền?",
+          "examplePhonetic": "询问单价",
+          "exampleMeaning": "这杯多少钱？",
+          "enableWriting": false
+        },
+        {
+          "target": "Tính tiền",
+          "phonetic": "锐声 + 玄声",
+          "meaning": "买单 / 结账",
+          "example": "Em ơi, tính tiền giúp anh.",
+          "examplePhonetic": "呼叫服务员结账",
+          "exampleMeaning": "服务员，麻烦帮我结一下账。",
+          "enableWriting": false
+        }
+      ],
+      "dialogues": [
+        {
+          "speaker": "Khách (顾客)",
+          "text": "Cho tôi một ly cà phê sữa đá.",
+          "phonetic": "点单表达",
+          "translation": "请给我一杯冰奶咖啡。"
+        },
+        {
+          "speaker": "Nhân viên (店员)",
+          "text": "Dạ, của anh hết ba mươi nghìn đồng.",
+          "phonetic": "报价 30,000 越南盾",
+          "translation": "好的，您的一共三万越南盾。"
+        },
+        {
+          "speaker": "Khách (顾客)",
+          "text": "Cảm ơn em nhé!",
+          "phonetic": "礼貌致谢",
+          "translation": "谢谢你啦！"
+        }
+      ],
+      "quizzes": [
+        {
+          "type": "listening",
+          "question": "听录音，顾客点了什么饮品？",
+          "speechText": "Cà phê sữa đá",
+          "options": [
+            "冰奶咖啡",
+            "热红茶",
+            "矿泉水",
+            "鲜榨橙汁"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "listening",
+          "question": "听录音，选择正确的中文含义：",
+          "speechText": "Bao nhiêu tiền",
+          "options": [
+            "在哪里",
+            "多少钱",
+            "什么时候",
+            "为什么"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    }
+  ]
+}

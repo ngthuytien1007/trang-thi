@@ -1,0 +1,190 @@
+{
+  "courseId": "zh-for-vi",
+  "uiLang": "vi",
+  "speechLang": "zh-CN",
+  "lessons": [
+    {
+      "id": "bai-1",
+      "title": "Bài 1: Chào hỏi & Làm quen cơ bản",
+      "subtitle": "Cách chào hỏi lịch sự, cảm ơn và xin lỗi trong giao tiếp hằng ngày",
+      "vocab": [
+        {
+          "target": "你好",
+          "phonetic": "nǐ hǎo",
+          "meaning": "Xin chào",
+          "example": "你好，很高兴认识你。",
+          "examplePhonetic": "Nǐ hǎo, hěn gāoxìng rènshi nǐ.",
+          "exampleMeaning": "Xin chào, rất vui được làm quen với bạn.",
+          "enableWriting": true
+        },
+        {
+          "target": "谢谢",
+          "phonetic": "xièxie",
+          "meaning": "Cảm ơn",
+          "example": "谢谢你的帮助。",
+          "examplePhonetic": "Xièxie nǐ de bāngzhù.",
+          "exampleMeaning": "Cảm ơn sự giúp đỡ của bạn.",
+          "enableWriting": true
+        },
+        {
+          "target": "不客气",
+          "phonetic": "bú kèqi",
+          "meaning": "Không có gì / Đừng khách sáo",
+          "example": "不客气，这是我应该做的。",
+          "examplePhonetic": "Bú kèqi, zhè shì wǒ yīnggāi zuò de.",
+          "exampleMeaning": "Đừng khách sáo, đây là việc tôi nên làm.",
+          "enableWriting": true
+        },
+        {
+          "target": "对不起",
+          "phonetic": "duìbuqǐ",
+          "meaning": "Xin lỗi",
+          "example": "对不起，我来晚了。",
+          "examplePhonetic": "Duìbuqǐ, wǒ lái wǎn le.",
+          "exampleMeaning": "Xin lỗi, tôi đến muộn rồi.",
+          "enableWriting": true
+        },
+        {
+          "target": "再见",
+          "phonetic": "zàijiàn",
+          "meaning": "Tạm biệt",
+          "example": "明天见，再见！",
+          "examplePhonetic": "Míngtiān jiàn, zàijiàn!",
+          "exampleMeaning": "Ngày mai gặp lại, tạm biệt!",
+          "enableWriting": true
+        }
+      ],
+      "quizzes": [
+        {
+          "type": "listening",
+          "question": "Nghe phát âm và chọn nghĩa tiếng Việt đúng:",
+          "speechText": "你好",
+          "options": [
+            "Xin chào",
+            "Tạm biệt",
+            "Cảm ơn",
+            "Xin lỗi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "listening",
+          "question": "Nghe câu sau và chọn cách đáp lại phù hợp nhất:",
+          "speechText": "谢谢",
+          "options": [
+            "对不起 (Xin lỗi)",
+            "不客气 (Không có gì)",
+            "再见 (Tạm biệt)",
+            "你好 (Xin chào)"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "reading",
+          "question": "Chữ Hán '对不起' (duìbuqǐ) mang ý nghĩa gì?",
+          "promptText": "对不起",
+          "options": [
+            "Cảm ơn bạn",
+            "Không sao đâu",
+            "Xin lỗi",
+            "Hẹn gặp lại"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "listening",
+          "question": "Nghe phát âm và chọn từ vựng tương ứng:",
+          "speechText": "再见",
+          "options": [
+            "谢谢 (xièxie)",
+            "你好 (nǐ hǎo)",
+            "不客气 (bú kèqi)",
+            "再见 (zàijiàn)"
+          ],
+          "answerIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "bai-2",
+      "title": "Bài 2: Hỏi thăm & Công việc văn phòng",
+      "subtitle": "Mẫu câu hỏi thăm sức khỏe, công việc và xác nhận thông tin",
+      "vocab": [
+        {
+          "target": "工作",
+          "phonetic": "gōngzuò",
+          "meaning": "Công việc / Làm việc",
+          "example": "你最近工作忙吗？",
+          "examplePhonetic": "Nǐ zuìjìn gōngzuò máng ma?",
+          "exampleMeaning": "Dạo này công việc của bạn có bận không?",
+          "enableWriting": true
+        },
+        {
+          "target": "学习",
+          "phonetic": "xuéxí",
+          "meaning": "Học tập",
+          "example": "我在学习汉语。",
+          "examplePhonetic": "Wǒ zài xuéxí Hànyǔ.",
+          "exampleMeaning": "Tôi đang học tiếng Hán.",
+          "enableWriting": true
+        },
+        {
+          "target": "明白",
+          "phonetic": "míngbai",
+          "meaning": "Hiểu rõ",
+          "example": "我明白你的意思。",
+          "examplePhonetic": "Wǒ míngbai nǐ de yìsi.",
+          "exampleMeaning": "Tôi hiểu ý của bạn.",
+          "enableWriting": true
+        },
+        {
+          "target": "请问",
+          "phonetic": "qǐngwèn",
+          "meaning": "Xin hỏi",
+          "example": "请问，洗手间在哪里？",
+          "examplePhonetic": "Qǐngwèn, xǐshǒujiān zài nǎlǐ?",
+          "exampleMeaning": "Xin hỏi, nhà vệ sinh ở đâu?",
+          "enableWriting": true
+        }
+      ],
+      "quizzes": [
+        {
+          "type": "listening",
+          "question": "Nghe phát âm và chọn nghĩa đúng:",
+          "speechText": "请问",
+          "options": [
+            "Xin hỏi",
+            "Xin lỗi",
+            "Cảm ơn",
+            "Tạm biệt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "reading",
+          "question": "Từ nào có nghĩa là 'Hiểu rõ'?",
+          "promptText": "míngbai",
+          "options": [
+            "工作",
+            "学习",
+            "明白",
+            "请问"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "listening",
+          "question": "Nghe phát âm và chọn chữ Hán đúng:",
+          "speechText": "工作",
+          "options": [
+            "学习",
+            "工作",
+            "明白",
+            "你好"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    }
+  ]
+}
