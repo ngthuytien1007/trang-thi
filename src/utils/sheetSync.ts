@@ -1,19 +1,7 @@
 import { CourseData, CourseId } from '../types';
 
-function getApiBase(): string {
-  const envUrl = import.meta.env.VITE_SHEET_API_URL?.trim();
-  if (envUrl) return envUrl;
-  return '/api/lessons';
-}
-
 export async function fetchCoursesFromSheet(): Promise<Partial<Record<CourseId, CourseData>>> {
-  const base = getApiBase();
-  const isDirectAppsScript = base.includes('script.google.com');
-  const url = isDirectAppsScript
-    ? `${base}${base.includes('?') ? '&' : '?'}action=getLessons`
-    : '/api/lessons';
-
-  const res = await fetch(url, {
+  const res = await fetch('/api/lessons', {
     method: 'GET',
     cache: 'no-store',
   });
@@ -36,11 +24,8 @@ export async function saveCourseToSheet(params: {
   courseData: CourseData;
 }): Promise<{ ok: boolean; error?: string }> {
   const { secretCode, courseId, courseData } = params;
-  const base = getApiBase();
-  const isDirectAppsScript = base.includes('script.google.com');
-  const endpoint = isDirectAppsScript ? base : '/api/lessons';
 
-  const res = await fetch(endpoint, {
+  const res = await fetch('/api/lessons', {
     method: 'POST',
     headers: {
       'Content-Type': 'text/plain;charset=utf-8',
@@ -60,8 +45,7 @@ export async function saveCourseToSheet(params: {
 
   const text = await res.text();
   try {
-    const parsed = JSON.parse(text);
-    return parsed;
+    return JSON.parse(text);
   } catch {
     return { ok: true };
   }

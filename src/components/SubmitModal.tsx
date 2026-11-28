@@ -55,7 +55,7 @@ export const SubmitModal: React.FC<SubmitModalProps> = ({
     localStorage.setItem('mvp_class_code', cleanCode);
 
     const envUrl = import.meta.env.VITE_SHEET_API_URL?.trim();
-    const apiUrl = envUrl ? envUrl : '/api/submit';
+    const apiUrl = '/api/submit';
     setStatus('submitting');
     setErrorMsg('');
 
