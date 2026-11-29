@@ -1,5 +1,12 @@
-export type CourseId = 'zh-for-vi' | 'vi-for-zh';
 export type UiLang = 'vi' | 'zh';
+export type UserRole = 'student' | 'admin';
+
+export interface UserAccount {
+  username: string;
+  fullName: string;
+  role: UserRole;
+  assignedCourses: string[]; // ['*'] cho admin hoặc danh sách courseId cụ thể
+}
 
 export interface VocabItem {
   target: string;
@@ -28,22 +35,31 @@ export interface QuizItem {
   speechText?: string;
   options: string[];
   answerIndex: number;
+  explanation?: string;
 }
 
 export interface Lesson {
   id: string;
+  section?: string; // Chương / Phần giống Udemy
   title: string;
   subtitle: string;
-  audioUrl?: string;
+  duration?: string;
+  videoUrl?: string; // Hỗ trợ YouTube, Google Drive, .mp4
+  summaryNotes?: string;
   vocab: VocabItem[];
   dialogues?: DialogueItem[];
   quizzes: QuizItem[];
 }
 
 export interface CourseData {
-  courseId: CourseId;
+  courseId: string;
+  directionLabel: string; // VD: "Tiếng Việt → 中文" hoặc "中文 → Tiếng Việt"
+  levelTag: string;
+  title: string;
+  description: string;
   uiLang: UiLang;
   speechLang: string;
+  hasHanziPractice: boolean;
   lessons: Lesson[];
 }
 

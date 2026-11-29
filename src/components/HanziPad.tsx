@@ -112,42 +112,10 @@ export const HanziPad: React.FC<HanziPadProps> = ({ vocabList, labels }) => {
             className="absolute inset-0 w-full h-full pointer-events-none"
             viewBox="0 0 240 240"
           >
-            <line
-              x1="0"
-              y1="0"
-              x2="240"
-              y2="240"
-              stroke="#E6E2DA"
-              strokeDasharray="4 4"
-              strokeWidth="1"
-            />
-            <line
-              x1="240"
-              y1="0"
-              x2="0"
-              y2="240"
-              stroke="#E6E2DA"
-              strokeDasharray="4 4"
-              strokeWidth="1"
-            />
-            <line
-              x1="120"
-              y1="0"
-              x2="120"
-              y2="240"
-              stroke="#E6E2DA"
-              strokeDasharray="4 4"
-              strokeWidth="1"
-            />
-            <line
-              x1="0"
-              y1="120"
-              x2="240"
-              y2="120"
-              stroke="#E6E2DA"
-              strokeDasharray="4 4"
-              strokeWidth="1"
-            />
+            <line x1="0" y1="0" x2="240" y2="240" stroke="#E6E2DA" strokeDasharray="4 4" strokeWidth="1" />
+            <line x1="240" y1="0" x2="0" y2="240" stroke="#E6E2DA" strokeDasharray="4 4" strokeWidth="1" />
+            <line x1="120" y1="0" x2="120" y2="240" stroke="#E6E2DA" strokeDasharray="4 4" strokeWidth="1" />
+            <line x1="0" y1="120" x2="240" y2="120" stroke="#E6E2DA" strokeDasharray="4 4" strokeWidth="1" />
           </svg>
           <div ref={targetRef} className="relative z-10 cursor-crosshair" />
         </div>

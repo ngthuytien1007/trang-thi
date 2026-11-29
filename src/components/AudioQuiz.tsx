@@ -1,37 +1,44 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, Check, X, RotateCcw, Send, Award } from 'lucide-react';
-import { QuizItem, CourseId } from '../types';
+import { Volume2, Check, X, RotateCcw, Send, Award, CheckCircle2, AlertCircle } from 'lucide-react';
+import { QuizItem, UserAccount } from '../types';
 import { playPronunciation } from '../utils/audio';
+import { submitLessonScore } from '../utils/api';
 
 interface AudioQuizProps {
+  user: UserAccount;
+  courseId: string;
+  lessonId: string;
   quizzes: QuizItem[];
-  courseId: CourseId;
+  isChineseTarget: boolean;
   speechLang: string;
   labels: Record<string, string>;
   onCompleteQuiz: (score: number, total: number) => void;
-  onOpenSubmitModal: (score: number, total: number) => void;
 }
 
 export const AudioQuiz: React.FC<AudioQuizProps> = ({
-  quizzes,
+  user,
   courseId,
+  lessonId,
+  quizzes,
+  isChineseTarget,
   speechLang,
   labels,
   onCompleteQuiz,
-  onOpenSubmitModal,
 }) => {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [syncState, setSyncState] = useState<'idle' | 'syncing' | 'ok' | 'err'>('idle');
 
   useEffect(() => {
     setCurrentIdx(0);
     setSelectedOption(null);
     setScore(0);
     setFinished(false);
-  }, [quizzes]);
+    setSyncState('idle');
+  }, [quizzes, lessonId]);
 
   const currentQ = quizzes[currentIdx];
 
@@ -58,6 +65,22 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
     }
   };
 
+  const handleSyncScore = async (finalScore: number) => {
+    setSyncState('syncing');
+    try {
+      const res = await submitLessonScore({
+        username: user.username,
+        studentName: user.fullName,
+        courseId,
+        lessonId,
+        score: `${finalScore}/${quizzes.length}`,
+      });
+      setSyncState(res.ok ? 'ok' : 'err');
+    } catch {
+      setSyncState('err');
+    }
+  };
+
   const handleNext = () => {
     if (currentIdx + 1 < quizzes.length) {
       setCurrentIdx((prev) => prev + 1);
@@ -65,6 +88,7 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
     } else {
       setFinished(true);
       onCompleteQuiz(score, quizzes.length);
+      handleSyncScore(score);
     }
   };
 
@@ -73,6 +97,7 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
     setSelectedOption(null);
     setScore(0);
     setFinished(false);
+    setSyncState('idle');
   };
 
   if (!currentQ) return null;
@@ -92,7 +117,7 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
           <p className="text-xs text-[#6E6A63]">{labels.quizScoreText}</p>
         </div>
 
-        <div className="py-3 px-4 bg-[#F8F7F4] rounded-md border border-[#E6E2DA] inline-block min-w-[160px]">
+        <div className="py-3 px-6 bg-[#F8F7F4] rounded-md border border-[#E6E2DA] inline-block">
           <span className="text-3xl font-bold text-[#B83B33]">
             {score}/{quizzes.length}
           </span>
@@ -101,22 +126,42 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
           </span>
         </div>
 
-        <div className="pt-2 space-y-2.5">
+        {/* Trạng thái tự động đồng bộ điểm của học viên đang đăng nhập */}
+        <div className="max-w-sm mx-auto">
+          {syncState === 'syncing' && (
+            <p className="text-xs text-[#6E6A63]">{labels.syncingScoreBtn}</p>
+          )}
+          {syncState === 'ok' && (
+            <div className="p-2.5 rounded-md bg-[#2A6F5E]/10 border border-[#2A6F5E]/30 text-[#2A6F5E] text-xs flex items-center justify-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+              <span>{labels.syncScoreSuccess}</span>
+            </div>
+          )}
+          {syncState === 'err' && (
+            <div className="p-2.5 rounded-md bg-[#C93B3B]/10 border border-[#C93B3B]/30 text-[#C93B3B] text-xs flex items-center justify-center gap-1.5">
+              <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+              <span>{labels.syncScoreError}</span>
+            </div>
+          )}
+        </div>
+
+        <div className="pt-2 flex flex-col sm:flex-row gap-2.5 max-w-sm mx-auto">
           <button
             type="button"
-            onClick={() => onOpenSubmitModal(score, quizzes.length)}
-            className="btn-tactile w-full bg-[#B83B33] text-white border-[#962D26] py-3 px-4 rounded-md text-sm font-medium flex items-center justify-center gap-2"
+            onClick={() => handleSyncScore(score)}
+            disabled={syncState === 'syncing'}
+            className="btn-tactile flex-1 bg-[#B83B33] text-white border-[#962D26] py-2.5 px-4 rounded-md text-xs font-medium flex items-center justify-center gap-1.5"
           >
-            <Send className="w-4 h-4" strokeWidth={1.5} />
-            <span>{labels.submitOpenBtn}</span>
+            <Send className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>{labels.syncScoreBtn}</span>
           </button>
 
           <button
             type="button"
             onClick={handleRetry}
-            className="btn-tactile w-full bg-white text-[#1C1B19] py-2.5 px-4 rounded-md text-sm font-medium flex items-center justify-center gap-2"
+            className="btn-tactile flex-1 bg-white text-[#1C1B19] py-2.5 px-4 rounded-md text-xs font-medium flex items-center justify-center gap-1.5"
           >
-            <RotateCcw className="w-4 h-4 text-[#6E6A63]" strokeWidth={1.5} />
+            <RotateCcw className="w-3.5 h-3.5 text-[#6E6A63]" strokeWidth={1.5} />
             <span>{labels.quizRetry}</span>
           </button>
         </div>
@@ -178,7 +223,7 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
         {currentQ.promptText && (
           <div
             className={`p-4 bg-[#F8F7F4] border border-[#E6E2DA] rounded-md text-center font-semibold text-[#1C1B19] ${
-              courseId === 'zh-for-vi' ? 'font-hanzi text-3xl' : 'text-2xl'
+              isChineseTarget ? 'font-hanzi text-3xl' : 'text-2xl'
             }`}
           >
             {currentQ.promptText}
@@ -225,8 +270,16 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
         })}
       </div>
 
+      {/* Giải thích đáp án sau khi chọn (giống Udemy) */}
+      {selectedOption !== null && currentQ.explanation && (
+        <div className="p-3.5 rounded-md bg-[#F8F7F4] border border-[#E6E2DA] text-xs text-[#1C1B19] leading-relaxed">
+          <strong className="text-[#B83B33]">{labels.explanationLabel}</strong>{' '}
+          {currentQ.explanation}
+        </div>
+      )}
+
       {selectedOption !== null && (
-        <div className="pt-2">
+        <div className="pt-1">
           <button
             type="button"
             onClick={handleNext}

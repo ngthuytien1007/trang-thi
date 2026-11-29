@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Volume2, RotateCw, ChevronLeft, ChevronRight } from 'lucide-react';
-import { VocabItem, CourseId } from '../types';
+import { VocabItem } from '../types';
 import { playPronunciation } from '../utils/audio';
 
 interface FlashcardProps {
   vocabList: VocabItem[];
-  courseId: CourseId;
+  isChineseTarget: boolean;
   speechLang: string;
   labels: Record<string, string>;
 }
 
 export const Flashcard: React.FC<FlashcardProps> = ({
   vocabList,
-  courseId,
+  isChineseTarget,
   speechLang,
   labels,
 }) => {
@@ -50,10 +50,8 @@ export const Flashcard: React.FC<FlashcardProps> = ({
     setIndex((prev) => (prev < vocabList.length - 1 ? prev + 1 : 0));
   };
 
-  const isChineseTarget = courseId === 'zh-for-vi';
-
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="flex items-center justify-between text-xs text-[#6E6A63]">
         <span>
           {labels.cardCounter} {index + 1} / {vocabList.length}
@@ -71,7 +69,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') setFlipped(!flipped);
         }}
-        className="bg-white border border-[#E6E2DA] rounded-lg p-6 min-h-[260px] flex flex-col justify-between cursor-pointer select-none transition-colors hover:border-[#DCD7CD]"
+        className="bg-white border border-[#E6E2DA] rounded-lg p-6 min-h-[250px] flex flex-col justify-between cursor-pointer select-none transition-colors hover:border-[#DCD7CD]"
       >
         <div className="flex items-center justify-between">
           <span className="text-[11px] uppercase tracking-wider text-[#6E6A63] font-medium">
@@ -102,7 +100,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
           </div>
         </div>
 
-        <div className="my-6 text-center space-y-2.5">
+        <div className="my-5 text-center space-y-2.5">
           {!flipped ? (
             <>
               <div
@@ -127,7 +125,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
                 {current.target} ({current.phonetic})
               </div>
               {current.example && (
-                <div className="mt-4 pt-4 border-t border-[#E6E2DA] text-left bg-[#F8F7F4] p-3.5 rounded-md space-y-1">
+                <div className="mt-4 pt-3.5 border-t border-[#E6E2DA] text-left bg-[#F8F7F4] p-3.5 rounded-md space-y-1">
                   <p
                     className={`text-sm font-medium text-[#1C1B19] ${
                       isChineseTarget ? 'font-hanzi text-base' : ''
