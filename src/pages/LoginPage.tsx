@@ -8,28 +8,6 @@ interface LoginPageProps {
   onLoginSuccess: (user: UserAccount) => void;
 }
 
-// Tài khoản dự phòng cục bộ nếu chưa kết nối tab Users trên Google Sheets
-const LOCAL_FALLBACK_USERS: Record<string, { password: string; user: UserAccount }> = {
-  admin: {
-    password: 'admin123',
-    user: {
-      username: 'admin',
-      fullName: 'Giáo viên / Admin',
-      role: 'admin',
-      assignedCourses: ['*'],
-    },
-  },
-  hocvien1: {
-    password: '123456',
-    user: {
-      username: 'hocvien1',
-      fullName: 'Học viên 1',
-      role: 'student',
-      assignedCourses: ['*'],
-    },
-  },
-};
-
 export const LoginPage: React.FC<LoginPageProps> = ({
   labels,
   onLoginSuccess,
@@ -58,21 +36,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         onLoginSuccess(res.user);
         return;
       }
-
-      // Kiểm tra tài khoản dự phòng nếu chưa cấu hình Google Sheets
-      const fallback = LOCAL_FALLBACK_USERS[cleanUser];
-      if (fallback && fallback.password === cleanPass) {
-        onLoginSuccess(fallback.user);
-        return;
-      }
-
       setError(res.error || 'Sai tên đăng nhập hoặc mật khẩu.');
     } catch {
-      const fallback = LOCAL_FALLBACK_USERS[cleanUser];
-      if (fallback && fallback.password === cleanPass) {
-        onLoginSuccess(fallback.user);
-        return;
-      }
       setError('Không thể kết nối máy chủ xác thực.');
     } finally {
       setLoading(false);
@@ -144,10 +109,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <span>{loading ? labels.loggingInBtn : labels.loginBtn}</span>
             </button>
           </form>
-
-          <div className="pt-3 border-t border-[#E6E2DA] text-[11px] text-[#6E6A63] leading-relaxed">
-            {labels.demoAccountsHint}
-          </div>
         </div>
       </div>
     </div>
