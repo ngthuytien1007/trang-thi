@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import viLocales from './locales/vi.json';
 import zhLocales from './locales/zh.json';
 import { COURSE_COMBOS, MARKET_COURSES } from './data/courses';
@@ -14,12 +14,19 @@ import { AdminReportsPage } from './pages/AdminReportsPage';
 import { UpgradeModal } from './components/UpgradeModal';
 import { fetchRemoteCourses } from './utils/api';
 import { stopAllAudio } from './utils/audio';
+import fptDanangConfig from './config/campaigns/fpt-danang.json';
 
 const STORAGE_USER_KEY = 'trangthi_auth_user_v2';
 const STORAGE_PROGRESS_KEY = 'trangthi_progress_v3';
 const STORAGE_COURSES_KEY = 'trangthi_courses_cache_v3';
 
-export function App() {
+const CampaignLandingPage = lazy(() => import('./pages/CampaignLandingPage'));
+
+const CAMPAIGN_CONFIGS = {
+  'fpt-danang': fptDanangConfig,
+};
+
+function StudentApp() {
   const [user, setUser] = useState<UserAccount | null>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_USER_KEY);
@@ -222,6 +229,26 @@ export function App() {
       )}
     </div>
   );
+}
+
+export function App() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const lpMatch = path.match(/^\/lp\/([a-z0-9-]+)$/i);
+
+  if (lpMatch) {
+    const slug = lpMatch[1].toLowerCase() as keyof typeof CAMPAIGN_CONFIGS;
+    const activeConfig = CAMPAIGN_CONFIGS[slug];
+
+    if (activeConfig) {
+      return (
+        <Suspense fallback={<div className="p-8 text-center text-sm">Đang tải trang...</div>}>
+          <CampaignLandingPage config={activeConfig} />
+        </Suspense>
+      );
+    }
+  }
+
+  return <StudentApp />;
 }
 
 export default App;

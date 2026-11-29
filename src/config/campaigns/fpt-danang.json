@@ -1,0 +1,89 @@
+{
+  "slug": "fpt-danang",
+  "campaignId": "trangthi_fpt_danang_v2",
+  "brandName": "Trang Thi Bilingual",
+  "zaloUrl": "https://zalo.me/0795777607",
+  "appsScriptUrl": "https://script.google.com/macros/s/AKfycbwlROw1qZ19L2Swc0Pv33qtAAe1Q6yITzHH-g0hSC1Yb8VZrpsq0ZxZszG5SM51naQI/exec",
+  "hero": {
+    "badge": "Dành cho kỹ sư & nhân sự dự án IT — FPT Software Đà Nẵng",
+    "headline": "Hiểu ý trong đầu nhưng bật ra tiếng Anh bị gãy khi họp dự án?",
+    "subheadline": "Nhận suất Test phản xạ giao tiếp IT 1-1 (15 phút) và mở tài khoản trải nghiệm Web App song ngữ Trang Thi 7 ngày miễn phí. Luyện thực chiến đúng ngữ cảnh công việc, không học lan man.",
+    "primaryCta": "Đăng ký Test 1-1 & Dùng thử App 7 ngày",
+    "secondaryCta": "Nhắn Zalo nhận lịch nhanh",
+    "highlights": [
+      "Mồi trải nghiệm: Test 1-1 (15 phút) + Web App song ngữ Trang Thi 7 ngày miễn phí",
+      "Lớp tối đa 5 học viên — tập trung phản xạ Daily, Demo, Client Call",
+      "Lịch linh hoạt ngoài giờ làm, phù hợp nhịp dự án & sprint"
+    ]
+  },
+  "painPoints": [
+    {
+      "title": "Nói bị ngắt quãng khi họp với team / client",
+      "desc": "Đọc spec, chat công việc bình thường nhưng tới lúc giải thích logic, bug hay cập nhật tiến độ thì câu cú bị rời rạc, phải nói vòng vo."
+    },
+    {
+      "title": "Họp dự án Global dễ hụt nhịp nghe",
+      "desc": "Khi trao đổi nhanh với đồng nghiệp hoặc khách hàng nước ngoài, khó bắt kịp ý chính và ngữ cảnh nếu chưa quen phản xạ nghe-nói liên tục."
+    },
+    {
+      "title": "Bận sprint & deadline, khó theo lịch cứng",
+      "desc": "Lịch làm việc thay đổi theo đợt release hoặc hỗ trợ dự án khiến các lớp cố định đông người dễ bị đứt quãng."
+    }
+  ],
+  "solution": {
+    "title": "Cách Trang Thi giúp bật phản xạ thực tế",
+    "subtitle": "Kết hợp buổi đánh giá 1-1, Web App tự luyện song ngữ mỗi ngày và nhóm nhỏ tối đa 5 người cùng môi trường đi làm.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Test 1-1 (15 phút) & Mở Web App 7 ngày",
+        "desc": "Chỉ ra đúng điểm đang làm chậm nhịp nói của bạn và kích hoạt tài khoản Web App song ngữ Trang Thi để luyện cụm câu thực tế mỗi ngày."
+      },
+      {
+        "step": "02",
+        "title": "Xếp nhóm tối đa 5 người cùng nhịp",
+        "desc": "Ghép nhóm nhỏ cùng trình độ và nhu cầu giao tiếp dự án để ai cũng có nhiều lượt nói, trao đổi tự nhiên không ngại sai."
+      },
+      {
+        "step": "03",
+        "title": "Áp dụng thẳng vào tình huống công việc",
+        "desc": "Thực hành các mẫu câu và cấu trúc diễn đạt gắn với standup, trình bày giải pháp, trao đổi requirement và phản hồi tình huống dự án."
+      }
+    ]
+  },
+  "form": {
+    "title": "Nhận suất Test 1-1 & Tài khoản App 7 ngày",
+    "subtitle": "Điền 4 thông tin ngắn gọn bên dưới, team sẽ gửi lịch test linh hoạt qua Zalo.",
+    "roles": [
+      "Developer / Tech Lead",
+      "Tester / QA",
+      "BA / PM / BrSE",
+      "Khối vận hành / Khác"
+    ],
+    "bottlenecks": [
+      "Nói phản xạ khi họp / Daily / Client call",
+      "Nghe hiểu nhanh hơn khi họp dự án Global",
+      "Cần môi trường luyện nói đều đặn ngoài giờ làm",
+      "Muốn dùng thử Web App song ngữ tự luyện"
+    ],
+    "submitText": "Nhận lịch Test & Dùng thử App"
+  },
+  "faqs": [
+    {
+      "q": "Buổi Test 1-1 và tài khoản Web App 7 ngày có mất phí không?",
+      "a": "Không mất phí. Anh/chị làm buổi test phản xạ 15 phút và nhận tài khoản trải nghiệm Web App song ngữ Trang Thi 7 ngày để tự đánh giá mức độ phù hợp trước khi quyết định."
+    },
+    {
+      "q": "Đang bận sprint hoặc thỉnh thoảng làm thêm giờ thì xử lý sao?",
+      "a": "Các khung giờ trao đổi được bố trí ngoài giờ hành chính, và anh/chị có thể chủ động luyện thêm trên Web App song ngữ để giữ nhịp ngay cả những ngày bận dự án."
+    },
+    {
+      "q": "Nhóm tối đa 5 người có bị lệch trình độ không?",
+      "a": "Trước khi xếp nhóm đều có buổi test 1-1 để phân loại trình độ và mục tiêu giao tiếp, tránh ghép chênh lệch lớn khiến người mới ngại lên tiếng."
+    },
+    {
+      "q": "Hình thức học như thế nào tại Đà Nẵng?",
+      "a": "Có cả lựa chọn học online tương tác trực tiếp và nhóm gặp mặt tại Đà Nẵng tùy từng đợt mở lớp, giúp tiết kiệm thời gian di chuyển sau giờ làm."
+    }
+  ]
+}
