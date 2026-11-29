@@ -1,18 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import viLocales from './locales/vi.json';
 import zhLocales from './locales/zh.json';
-import { MARKET_COURSES } from './data/courses';
+import { COURSE_COMBOS, MARKET_COURSES } from './data/courses';
 import { CourseData, ProgressMap, UserAccount } from './types';
 import { Navbar, ActivePage } from './components/Navbar';
 import { LoginPage } from './pages/LoginPage';
 import { CourseCatalogPage } from './pages/CourseCatalogPage';
 import { ClassroomPage } from './pages/ClassroomPage';
 import { GradesPage } from './pages/GradesPage';
+import { AdminEditorPage } from './pages/AdminEditorPage';
+import { AdminStudentsPage } from './pages/AdminStudentsPage';
+import { AdminReportsPage } from './pages/AdminReportsPage';
+import { UpgradeModal } from './components/UpgradeModal';
 import { fetchRemoteCourses } from './utils/api';
 import { stopAllAudio } from './utils/audio';
 
-const STORAGE_USER_KEY = 'trangthi_auth_user_v1';
-const STORAGE_PROGRESS_KEY = 'trangthi_progress_v2';
+const STORAGE_USER_KEY = 'trangthi_auth_user_v2';
+const STORAGE_PROGRESS_KEY = 'trangthi_progress_v3';
+const STORAGE_COURSES_KEY = 'trangthi_courses_cache_v3';
 
 export function App() {
   const [user, setUser] = useState<UserAccount | null>(() => {
@@ -24,9 +29,18 @@ export function App() {
     }
   });
 
-  const [courses, setCourses] = useState<CourseData[]>(MARKET_COURSES);
+  const [courses, setCourses] = useState<CourseData[]>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_COURSES_KEY);
+      return raw ? JSON.parse(raw) : MARKET_COURSES;
+    } catch {
+      return MARKET_COURSES;
+    }
+  });
+
   const [activePage, setActivePage] = useState<ActivePage>('courses');
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
+  const [upgradeCourse, setUpgradeCourse] = useState<CourseData | null>(null);
 
   const [progress, setProgress] = useState<ProgressMap>(() => {
     try {
@@ -37,7 +51,6 @@ export function App() {
     }
   });
 
-  // Tự động đồng bộ thêm khóa học từ Google Sheets nếu có
   useEffect(() => {
     fetchRemoteCourses()
       .then((remoteMap) => {
@@ -54,10 +67,12 @@ export function App() {
           });
         }
       })
-      .catch(() => {
-        // Dùng danh sách khóa học mặc định nếu chưa có dữ liệu trên Sheet
-      });
+      .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_COURSES_KEY, JSON.stringify(courses));
+  }, [courses]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(progress));
@@ -134,6 +149,7 @@ export function App() {
           <CourseCatalogPage
             user={user}
             courses={courses}
+            combos={COURSE_COMBOS}
             progress={progress}
             labels={labels}
             onSelectCourse={(cId) => {
@@ -141,6 +157,7 @@ export function App() {
               setSelectedCourseId(cId);
               setActivePage('classroom');
             }}
+            onOpenUpgradeForCourse={(c) => setUpgradeCourse(c)}
           />
         )}
 
@@ -148,9 +165,15 @@ export function App() {
           <ClassroomPage
             user={user}
             course={activeCourse}
+            allCourses={courses}
             progress={progress}
             labels={labels}
             onMarkLessonComplete={handleMarkLessonComplete}
+            onOpenUpgrade={() => setUpgradeCourse(activeCourse)}
+            onSwitchCourse={(cId) => {
+              stopAllAudio();
+              setSelectedCourseId(cId);
+            }}
             onBackToCourses={() => {
               stopAllAudio();
               setActivePage('courses');
@@ -171,7 +194,32 @@ export function App() {
             }}
           />
         )}
+
+        {activePage === 'admin-editor' && user.role === 'admin' && (
+          <AdminEditorPage
+            courses={courses}
+            onCoursesUpdated={(next) => setCourses(next)}
+          />
+        )}
+
+        {activePage === 'admin-students' && user.role === 'admin' && (
+          <AdminStudentsPage courses={courses} />
+        )}
+
+        {activePage === 'admin-reports' && user.role === 'admin' && (
+          <AdminReportsPage courses={courses} />
+        )}
       </main>
+
+      {upgradeCourse && (
+        <UpgradeModal
+          isOpen={Boolean(upgradeCourse)}
+          user={user}
+          course={upgradeCourse}
+          combos={COURSE_COMBOS}
+          onClose={() => setUpgradeCourse(null)}
+        />
+      )}
     </div>
   );
 }

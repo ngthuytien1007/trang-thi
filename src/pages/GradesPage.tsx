@@ -21,10 +21,8 @@ export const GradesPage: React.FC<GradesPageProps> = ({
     courseId: string;
     courseTitle: string;
     lessonTitle: string;
-    completed: boolean;
     bestScore: number;
     totalQuestions: number;
-    lastUpdated: string;
   }> = [];
 
   courses.forEach((course) => {
@@ -35,10 +33,8 @@ export const GradesPage: React.FC<GradesPageProps> = ({
           courseId: course.courseId,
           courseTitle: course.title,
           lessonTitle: lesson.title,
-          completed: rec.completed,
           bestScore: rec.bestScore,
           totalQuestions: rec.totalQuestions,
-          lastUpdated: rec.lastUpdated,
         });
       }
     });
@@ -50,9 +46,7 @@ export const GradesPage: React.FC<GradesPageProps> = ({
         <span className="text-xs font-semibold uppercase tracking-wider text-[#B83B33]">
           {user.fullName} ({user.username})
         </span>
-        <h1 className="text-2xl font-bold text-[#1C1B19]">
-          {labels.gradesHeading}
-        </h1>
+        <h1 className="text-2xl font-bold text-[#1C1B19]">{labels.gradesHeading}</h1>
         <p className="text-sm text-[#6E6A63]">{labels.gradesSub}</p>
       </div>
 
@@ -77,9 +71,7 @@ export const GradesPage: React.FC<GradesPageProps> = ({
               <tbody className="divide-y divide-[#E6E2DA] text-xs">
                 {rows.map((r, i) => (
                   <tr key={i} className="hover:bg-[#F8F7F4]/60">
-                    <td className="py-3.5 px-4 font-medium text-[#1C1B19]">
-                      {r.courseTitle}
-                    </td>
+                    <td className="py-3.5 px-4 font-medium text-[#1C1B19]">{r.courseTitle}</td>
                     <td className="py-3.5 px-4 text-[#6E6A63]">{r.lessonTitle}</td>
                     <td className="py-3.5 px-4 font-semibold text-[#B83B33]">
                       {r.totalQuestions > 0 ? `${r.bestScore}/${r.totalQuestions}` : '—'}

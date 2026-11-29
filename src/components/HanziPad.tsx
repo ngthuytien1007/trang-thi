@@ -51,31 +51,9 @@ export const HanziPad: React.FC<HanziPadProps> = ({ vocabList, labels }) => {
 
     writerRef.current = writer;
     writer.quiz({
-      onComplete: () => {
-        setCompleted(true);
-      },
-    });
-  }, [selectedChar]);
-
-  const handleAnimate = () => {
-    if (!writerRef.current) return;
-    setCompleted(false);
-    writerRef.current.animateCharacter({
-      onComplete: () => {
-        writerRef.current?.quiz({
-          onComplete: () => setCompleted(true),
-        });
-      },
-    });
-  };
-
-  const handleResetQuiz = () => {
-    if (!writerRef.current) return;
-    setCompleted(false);
-    writerRef.current.quiz({
       onComplete: () => setCompleted(true),
     });
-  };
+  }, [selectedChar]);
 
   if (characters.length === 0) return null;
 
@@ -135,7 +113,14 @@ export const HanziPad: React.FC<HanziPadProps> = ({ vocabList, labels }) => {
       <div className="grid grid-cols-2 gap-3 pt-1">
         <button
           type="button"
-          onClick={handleAnimate}
+          onClick={() => {
+            if (!writerRef.current) return;
+            setCompleted(false);
+            writerRef.current.animateCharacter({
+              onComplete: () =>
+                writerRef.current?.quiz({ onComplete: () => setCompleted(true) }),
+            });
+          }}
           className="btn-tactile bg-[#F8F7F4] py-2 px-3 rounded-md text-xs font-medium text-[#1C1B19] flex items-center justify-center gap-1.5"
         >
           <Play className="w-3.5 h-3.5 text-[#B83B33]" strokeWidth={1.5} />
@@ -144,7 +129,11 @@ export const HanziPad: React.FC<HanziPadProps> = ({ vocabList, labels }) => {
 
         <button
           type="button"
-          onClick={handleResetQuiz}
+          onClick={() => {
+            if (!writerRef.current) return;
+            setCompleted(false);
+            writerRef.current.quiz({ onComplete: () => setCompleted(true) });
+          }}
           className="btn-tactile bg-[#F8F7F4] py-2 px-3 rounded-md text-xs font-medium text-[#1C1B19] flex items-center justify-center gap-1.5"
         >
           {completed ? (

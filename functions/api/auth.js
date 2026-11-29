@@ -1,14 +1,12 @@
 export async function onRequestPost(context) {
   const { request, env } = context;
   const targetUrl = env.VITE_SHEET_API_URL;
-
   if (!targetUrl) {
     return new Response(
       JSON.stringify({ ok: false, error: 'Chưa cấu hình VITE_SHEET_API_URL' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
-
   try {
     const body = await request.text();
     const res = await fetch(targetUrl, {

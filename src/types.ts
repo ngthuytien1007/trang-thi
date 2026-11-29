@@ -1,11 +1,15 @@
 export type UiLang = 'vi' | 'zh';
-export type UserRole = 'student' | 'admin';
+export type UserRole = 'student' | 'admin' | 'guest';
 
 export interface UserAccount {
   username: string;
+  password?: string;
   fullName: string;
   role: UserRole;
-  assignedCourses: string[]; // ['*'] cho admin hoặc danh sách courseId cụ thể
+  contact?: string; // SĐT / Zalo / WeChat
+  notes?: string; // Ghi chú trình độ / mục tiêu / học phí
+  assignedCourses: string[]; // ['*'] cho admin, [] cho học thử, hoặc ['zh-comm-vi', ...]
+  createdAt?: string;
 }
 
 export interface VocabItem {
@@ -40,12 +44,14 @@ export interface QuizItem {
 
 export interface Lesson {
   id: string;
-  section?: string; // Chương / Phần giống Udemy
+  section?: string;
   title: string;
   subtitle: string;
   duration?: string;
-  videoUrl?: string; // Hỗ trợ YouTube, Google Drive, .mp4
+  videoUrl?: string;
   summaryNotes?: string;
+  isFreePreview?: boolean; // Cho phép học thử miễn phí không cần mở khóa
+  isHidden?: boolean; // Ẩn bài học (nháp) đối với học viên
   vocab: VocabItem[];
   dialogues?: DialogueItem[];
   quizzes: QuizItem[];
@@ -53,14 +59,28 @@ export interface Lesson {
 
 export interface CourseData {
   courseId: string;
-  directionLabel: string; // VD: "Tiếng Việt → 中文" hoặc "中文 → Tiếng Việt"
+  directionLabel: string;
   levelTag: string;
   title: string;
   description: string;
   uiLang: UiLang;
   speechLang: string;
   hasHanziPractice: boolean;
+  price?: number; // Giá bán lẻ VNĐ
+  originalPrice?: number;
+  relatedCourseIds?: string[]; // Gợi ý khóa học tiếp theo / liên quan
+  isHidden?: boolean; // Ẩn khóa học đối với học viên
   lessons: Lesson[];
+}
+
+export interface CourseCombo {
+  comboId: string;
+  badge: string;
+  title: string;
+  description: string;
+  courseIds: string[];
+  comboPrice: number;
+  originalTotalPrice: number;
 }
 
 export interface LessonProgress {
@@ -71,3 +91,13 @@ export interface LessonProgress {
 }
 
 export type ProgressMap = Record<string, LessonProgress>;
+
+export interface ScoreReportRow {
+  timestamp: string;
+  username: string;
+  studentName: string;
+  courseId: string;
+  lessonId: string;
+  score: string;
+  wrongDetails: string;
+}

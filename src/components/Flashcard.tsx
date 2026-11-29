@@ -40,16 +40,6 @@ export const Flashcard: React.FC<FlashcardProps> = ({
     });
   };
 
-  const handlePrev = () => {
-    setFlipped(false);
-    setIndex((prev) => (prev > 0 ? prev - 1 : vocabList.length - 1));
-  };
-
-  const handleNext = () => {
-    setFlipped(false);
-    setIndex((prev) => (prev < vocabList.length - 1 ? prev + 1 : 0));
-  };
-
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between text-xs text-[#6E6A63]">
@@ -164,7 +154,10 @@ export const Flashcard: React.FC<FlashcardProps> = ({
       <div className="grid grid-cols-2 gap-3">
         <button
           type="button"
-          onClick={handlePrev}
+          onClick={() => {
+            setFlipped(false);
+            setIndex((prev) => (prev > 0 ? prev - 1 : vocabList.length - 1));
+          }}
           className="btn-tactile bg-white py-2.5 px-4 rounded-md text-sm font-medium text-[#1C1B19] flex items-center justify-center gap-1.5"
         >
           <ChevronLeft className="w-4 h-4 text-[#6E6A63]" strokeWidth={1.5} />
@@ -173,7 +166,10 @@ export const Flashcard: React.FC<FlashcardProps> = ({
 
         <button
           type="button"
-          onClick={handleNext}
+          onClick={() => {
+            setFlipped(false);
+            setIndex((prev) => (prev < vocabList.length - 1 ? prev + 1 : 0));
+          }}
           className="btn-tactile bg-white py-2.5 px-4 rounded-md text-sm font-medium text-[#1C1B19] flex items-center justify-center gap-1.5"
         >
           <span>{labels.nextCard}</span>

@@ -1,5 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, Check, X, RotateCcw, Send, Award, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  Volume2,
+  Check,
+  X,
+  RotateCcw,
+  Send,
+  Award,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
 import { QuizItem, UserAccount } from '../types';
 import { playPronunciation } from '../utils/audio';
 import { submitLessonScore } from '../utils/api';
@@ -12,7 +21,7 @@ interface AudioQuizProps {
   isChineseTarget: boolean;
   speechLang: string;
   labels: Record<string, string>;
-  onCompleteQuiz: (score: number, total: number) => void;
+  onCompleteQuiz: (score: number, total: number, wrongSummary: string) => void;
 }
 
 export const AudioQuiz: React.FC<AudioQuizProps> = ({
@@ -28,6 +37,7 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [score, setScore] = useState(0);
+  const [wrongList, setWrongList] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [syncState, setSyncState] = useState<'idle' | 'syncing' | 'ok' | 'err'>('idle');
@@ -36,6 +46,7 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
     setCurrentIdx(0);
     setSelectedOption(null);
     setScore(0);
+    setWrongList([]);
     setFinished(false);
     setSyncState('idle');
   }, [quizzes, lessonId]);
@@ -62,10 +73,15 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
     setSelectedOption(optionIndex);
     if (optionIndex === currentQ.answerIndex) {
       setScore((prev) => prev + 1);
+    } else {
+      const chosenText = currentQ.options[optionIndex] || '';
+      const correctText = currentQ.options[currentQ.answerIndex] || '';
+      const detail = `Câu ${currentIdx + 1} (${currentQ.question}): Chọn nhầm "${chosenText}" -> Đúng: "${correctText}"`;
+      setWrongList((prev) => [...prev, detail]);
     }
   };
 
-  const handleSyncScore = async (finalScore: number) => {
+  const handleSyncScore = async (finalScore: number, wrongDetailsStr: string) => {
     setSyncState('syncing');
     try {
       const res = await submitLessonScore({
@@ -74,6 +90,7 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
         courseId,
         lessonId,
         score: `${finalScore}/${quizzes.length}`,
+        wrongDetails: wrongDetailsStr,
       });
       setSyncState(res.ok ? 'ok' : 'err');
     } catch {
@@ -86,9 +103,13 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
       setCurrentIdx((prev) => prev + 1);
       setSelectedOption(null);
     } else {
+      const wrongSummary =
+        wrongList.length > 0
+          ? wrongList.join(' | ')
+          : 'Đạt điểm tuyệt đối — không có câu sai.';
       setFinished(true);
-      onCompleteQuiz(score, quizzes.length);
-      handleSyncScore(score);
+      onCompleteQuiz(score, quizzes.length, wrongSummary);
+      handleSyncScore(score, wrongSummary);
     }
   };
 
@@ -96,6 +117,7 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
     setCurrentIdx(0);
     setSelectedOption(null);
     setScore(0);
+    setWrongList([]);
     setFinished(false);
     setSyncState('idle');
   };
@@ -104,6 +126,11 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
 
   if (finished) {
     const percentage = Math.round((score / quizzes.length) * 100);
+    const wrongSummary =
+      wrongList.length > 0
+        ? wrongList.join(' | ')
+        : 'Đạt điểm tuyệt đối — không có câu sai.';
+
     return (
       <div className="bg-white border border-[#E6E2DA] rounded-lg p-6 text-center space-y-5">
         <div className="w-12 h-12 rounded-lg bg-[#F8F7F4] border border-[#E6E2DA] mx-auto flex items-center justify-center">
@@ -126,7 +153,20 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
           </span>
         </div>
 
-        {/* Trạng thái tự động đồng bộ điểm của học viên đang đăng nhập */}
+        {/* Hiển thị các câu làm sai để học viên tự rút kinh nghiệm */}
+        {wrongList.length > 0 && (
+          <div className="text-left bg-[#C93B3B]/[0.06] border border-[#C93B3B]/25 rounded-md p-4 space-y-1.5 max-w-lg mx-auto">
+            <p className="text-xs font-semibold text-[#C93B3B]">
+              Các câu cần ôn lại ({wrongList.length} câu sai):
+            </p>
+            <ul className="text-xs text-[#1C1B19] space-y-1 list-disc pl-4">
+              {wrongList.map((w, i) => (
+                <li key={i}>{w}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="max-w-sm mx-auto">
           {syncState === 'syncing' && (
             <p className="text-xs text-[#6E6A63]">{labels.syncingScoreBtn}</p>
@@ -148,7 +188,7 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
         <div className="pt-2 flex flex-col sm:flex-row gap-2.5 max-w-sm mx-auto">
           <button
             type="button"
-            onClick={() => handleSyncScore(score)}
+            onClick={() => handleSyncScore(score, wrongSummary)}
             disabled={syncState === 'syncing'}
             className="btn-tactile flex-1 bg-[#B83B33] text-white border-[#962D26] py-2.5 px-4 rounded-md text-xs font-medium flex items-center justify-center gap-1.5"
           >
@@ -270,7 +310,6 @@ export const AudioQuiz: React.FC<AudioQuizProps> = ({
         })}
       </div>
 
-      {/* Giải thích đáp án sau khi chọn (giống Udemy) */}
       {selectedOption !== null && currentQ.explanation && (
         <div className="p-3.5 rounded-md bg-[#F8F7F4] border border-[#E6E2DA] text-xs text-[#1C1B19] leading-relaxed">
           <strong className="text-[#B83B33]">{labels.explanationLabel}</strong>{' '}

@@ -8,7 +8,6 @@ export function parseVideoSource(rawUrl?: string): ParsedVideo {
   if (!rawUrl || !rawUrl.trim()) return { kind: 'none' };
   const url = rawUrl.trim();
 
-  // 1. YouTube (watch?v=, youtu.be/, embed/, shorts/)
   const ytMatch = url.match(
     /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/
   );
@@ -19,7 +18,6 @@ export function parseVideoSource(rawUrl?: string): ParsedVideo {
     };
   }
 
-  // 2. Google Drive (/file/d/ID/view hoặc open?id=ID)
   const gdFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (gdFileMatch && gdFileMatch[1]) {
     return {
@@ -36,7 +34,6 @@ export function parseVideoSource(rawUrl?: string): ParsedVideo {
     };
   }
 
-  // 3. Direct MP4 / WebM / OGG
   return {
     kind: 'mp4',
     directUrl: url,
