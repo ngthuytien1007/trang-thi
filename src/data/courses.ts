@@ -18,7 +18,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: 'Bài 1: Chào hỏi, cảm ơn & xin lỗi lịch sự',
         subtitle: 'Nắm vững các mẫu câu mở đầu cuộc trò chuyện và ứng xử lịch sự với đối tác Trung Quốc.',
         duration: '12 phút',
-        videoUrl: '',
+        videoUrl: 'https://www.youtube.com/watch?v=McZW0iEGfxA',
         summaryNotes:
           'Lưu ý biến điệu thanh 3: Khi hai âm tiết mang thanh 3 đi liền nhau như 你好 (nǐ hǎo), chữ đầu đọc thành thanh 2 (ní hǎo).',
         vocab: [
@@ -92,9 +92,9 @@ export const MARKET_COURSES: CourseData[] = [
         title: 'Bài 2: Xác nhận công việc & Hỏi thông tin',
         subtitle: 'Các từ vựng cốt lõi khi trao đổi công việc, học tập và xác nhận đã hiểu yêu cầu.',
         duration: '15 phút',
-        videoUrl: '',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
         summaryNotes:
-          'Từ 请问 (qǐngwèn - xin hỏi) luôn đặt ở đầu câu để tạo sắc thái lịch sự khi hỏi đường hoặc hỏi thông tin.',
+          'Từ 请问 (qǐngwèn - xin hỏi) luôn đặt ở đầu câu để tạo sắc thái lịch sự khi hỏi đường hoặc hỏi thông tin. Bài này dùng trình phát MP4 trực tiếp để test.',
         vocab: [
           {
             target: '工作',
@@ -109,7 +109,7 @@ export const MARKET_COURSES: CourseData[] = [
             target: '明白',
             phonetic: 'míngbai',
             meaning: 'Hiểu rõ',
-            example: "我明白你的意思。",
+            example: '我明白你的意思。',
             examplePhonetic: 'Wǒ míngbai nǐ de yìsi.',
             exampleMeaning: 'Tôi hiểu ý của bạn.',
             enableWriting: true,
@@ -143,6 +143,46 @@ export const MARKET_COURSES: CourseData[] = [
           },
         ],
       },
+      {
+        id: 'bai-3',
+        section: 'Phần 2: Lịch hẹn & Thời gian',
+        title: 'Bài 3: Hẹn lịch họp và xác nhận giờ giấc',
+        subtitle: 'Cách nói ngày mai, buổi sáng, buổi chiều và chốt thời gian gặp đối tác.',
+        duration: '10 phút',
+        videoUrl: '',
+        summaryNotes:
+          'Trật tự thời gian trong tiếng Trung đi từ lớn đến nhỏ: Năm → Tháng → Ngày → Buổi → Giờ.',
+        vocab: [
+          {
+            target: '明天',
+            phonetic: 'míngtiān',
+            meaning: 'Ngày mai',
+            example: '我们明天上午十点开会。',
+            examplePhonetic: 'Wǒmen míngtiān shàngwǔ shí diǎn kāihuì.',
+            exampleMeaning: 'Chúng ta họp lúc 10 giờ sáng mai.',
+            enableWriting: true,
+          },
+          {
+            target: '时间',
+            phonetic: 'shíjiān',
+            meaning: 'Thời gian',
+            example: '你下午有时间吗？',
+            examplePhonetic: 'Nǐ xiàwǔ yǒu shíjiān ma?',
+            exampleMeaning: 'Buổi chiều bạn có thời gian không?',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: 'Nghe và chọn nghĩa của từ sau:',
+            speechText: '明天',
+            options: ['Hôm qua', 'Hôm nay', 'Ngày mai', 'Tuần sau'],
+            answerIndex: 2,
+            explanation: '明天 (míngtiān) nghĩa là ngày mai.',
+          },
+        ],
+      },
     ],
   },
   {
@@ -162,7 +202,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: '第1课：打招呼、感谢与道歉 (Chào hỏi cơ bản)',
         subtitle: '掌握越南语最高频礼貌用语，重点区分问声 (Hỏi) 与跌声 (Ngã)。',
         duration: '14 分钟',
-        videoUrl: '',
+        videoUrl: 'https://www.youtube.com/watch?v=McZW0iEGfxA',
         summaryNotes:
           '发音提示：越南语共有6个声调。Cảm ơn 中的 Cảm 为问声，音调先降后升；Xin lỗi 中的 lỗi 为跌声，发音时声带需短促停顿再高升。',
         vocab: [
@@ -324,7 +364,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: 'Bài 1: Hỏi báo giá sỉ và số lượng đặt tối thiểu',
         subtitle: 'Trao đổi trực tiếp với nhà cung cấp trên 1688 / WeChat về đơn giá và MOQ.',
         duration: '16 phút',
-        videoUrl: '',
+        videoUrl: 'https://www.youtube.com/watch?v=McZW0iEGfxA',
         summaryNotes:
           'Thuật ngữ thực chiến: 报价 (bàojià - báo giá), 起订量 (qǐdìngliàng - số lượng đặt tối thiểu / MOQ), 现货 (xiànhuò - hàng có sẵn).',
         vocab: [
@@ -375,6 +415,46 @@ export const MARKET_COURSES: CourseData[] = [
           },
         ],
       },
+      {
+        id: 'bai-2',
+        section: 'Phần 2: Thanh toán & Vận chuyển',
+        title: 'Bài 2: Chốt tiến độ giao hàng & Kiểm tra chất lượng',
+        subtitle: 'Mẫu câu hỏi ngày xuất xưởng, gửi hàng ra kho vận chuyển và kiểm hàng lỗi.',
+        duration: '14 phút',
+        videoUrl: '',
+        summaryNotes:
+          'Cụm từ cần nhớ: 发货 (fāhuò - phát hàng/gửi hàng), 运费 (yùnfèi - cước vận chuyển), 样品 (yàngpǐn - hàng mẫu).',
+        vocab: [
+          {
+            target: '发货',
+            phonetic: 'fāhuò',
+            meaning: 'Gửi hàng / Phát hàng',
+            example: '付款后几天可以发货？',
+            examplePhonetic: 'Fùkuǎn hòu jǐ tiān kěyǐ fāhuò?',
+            exampleMeaning: 'Sau khi thanh toán mấy ngày có thể gửi hàng?',
+            enableWriting: true,
+          },
+          {
+            target: '样品',
+            phonetic: 'yàngpǐn',
+            meaning: 'Hàng mẫu',
+            example: '我们可以先寄样品吗？',
+            examplePhonetic: 'Wǒmen kěyǐ xiān jì yàngpǐn ma?',
+            exampleMeaning: 'Chúng tôi có thể gửi hàng mẫu trước không?',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: 'Nghe và chọn nghĩa của thuật ngữ sau:',
+            speechText: '样品',
+            options: ['Hàng tồn kho', 'Hàng mẫu', 'Hóa đơn', 'Tiền cọc'],
+            answerIndex: 1,
+            explanation: '样品 (yàngpǐn) là hàng mẫu dùng để kiểm tra chất lượng trước khi đặt số lượng lớn.',
+          },
+        ],
+      },
     ],
   },
   {
@@ -394,7 +474,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: '第1课：确认交货期与质量要求 (Tiến độ & Chất lượng)',
         subtitle: '在越南工厂或供应链对接中准确表达交期、样品与质检标准。',
         duration: '15 分钟',
-        videoUrl: '',
+        videoUrl: 'https://www.youtube.com/watch?v=McZW0iEGfxA',
         summaryNotes:
           '核心商务词汇：Giao hàng（交货）、Chất lượng（质量）、Hợp đồng（合同）。',
         vocab: [
