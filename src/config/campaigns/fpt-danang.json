@@ -1,89 +1,513 @@
 {
   "slug": "fpt-danang",
-  "campaignId": "trangthi_fpt_danang_v2",
+  "campaignId": "trangthi_bilingual_danang_v3",
   "brandName": "Trang Thi Bilingual",
   "zaloUrl": "https://zalo.me/0795777607",
   "appsScriptUrl": "https://script.google.com/macros/s/AKfycbwlROw1qZ19L2Swc0Pv33qtAAe1Q6yITzHH-g0hSC1Yb8VZrpsq0ZxZszG5SM51naQI/exec",
-  "hero": {
-    "badge": "Dành cho kỹ sư & nhân sự dự án IT — FPT Software Đà Nẵng",
-    "headline": "Hiểu ý trong đầu nhưng bật ra tiếng Anh bị gãy khi họp dự án?",
-    "subheadline": "Nhận suất Test phản xạ giao tiếp IT 1-1 (15 phút) và mở tài khoản trải nghiệm Web App song ngữ Trang Thi 7 ngày miễn phí. Luyện thực chiến đúng ngữ cảnh công việc, không học lan man.",
-    "primaryCta": "Đăng ký Test 1-1 & Dùng thử App 7 ngày",
-    "secondaryCta": "Nhắn Zalo nhận lịch nhanh",
-    "highlights": [
-      "Mồi trải nghiệm: Test 1-1 (15 phút) + Web App song ngữ Trang Thi 7 ngày miễn phí",
-      "Lớp tối đa 5 học viên — tập trung phản xạ Daily, Demo, Client Call",
-      "Lịch linh hoạt ngoài giờ làm, phù hợp nhịp dự án & sprint"
-    ]
-  },
-  "painPoints": [
-    {
-      "title": "Nói bị ngắt quãng khi họp với team / client",
-      "desc": "Đọc spec, chat công việc bình thường nhưng tới lúc giải thích logic, bug hay cập nhật tiến độ thì câu cú bị rời rạc, phải nói vòng vo."
-    },
-    {
-      "title": "Họp dự án Global dễ hụt nhịp nghe",
-      "desc": "Khi trao đổi nhanh với đồng nghiệp hoặc khách hàng nước ngoài, khó bắt kịp ý chính và ngữ cảnh nếu chưa quen phản xạ nghe-nói liên tục."
-    },
-    {
-      "title": "Bận sprint & deadline, khó theo lịch cứng",
-      "desc": "Lịch làm việc thay đổi theo đợt release hoặc hỗ trợ dự án khiến các lớp cố định đông người dễ bị đứt quãng."
-    }
-  ],
-  "solution": {
-    "title": "Cách Trang Thi giúp bật phản xạ thực tế",
-    "subtitle": "Kết hợp buổi đánh giá 1-1, Web App tự luyện song ngữ mỗi ngày và nhóm nhỏ tối đa 5 người cùng môi trường đi làm.",
-    "steps": [
-      {
-        "step": "01",
-        "title": "Test 1-1 (15 phút) & Mở Web App 7 ngày",
-        "desc": "Chỉ ra đúng điểm đang làm chậm nhịp nói của bạn và kích hoạt tài khoản Web App song ngữ Trang Thi để luyện cụm câu thực tế mỗi ngày."
+  "locales": {
+    "vi": {
+      "switchLabel": "中文版 (学越南语)",
+      "headerCta": "Đăng ký Test 1-1",
+      "loginLinkText": "Vào lớp học",
+      "hero": {
+        "badge": "Tiếng Trung thực chiến cho người đi làm & IT tại Đà Nẵng",
+        "headline": "Nói tiếng Trung tự tin trong công việc & giao thương — không cần cày chữ Hán khô khan",
+        "subheadline": "Mô hình nhóm siêu nhỏ tối đa 5 học viên kết hợp Web App luyện phản xạ song ngữ Trang Thi 24/7. Tập trung nghe-nói chuẩn thanh điệu, giao tiếp mượt với sếp, đồng nghiệp và đối tác Trung - Đài.",
+        "primaryCta": "Nhận suất Test 1-1 & Dùng thử App 7 ngày",
+        "secondaryCta": "Tư vấn nhanh qua Zalo",
+        "highlights": [
+          "Lớp tối đa 5 người — giáo viên chỉnh từng thanh điệu và ngữ điệu thực tế",
+          "Tặng tài khoản Web App Trang Thi: luyện nghe, chấm điểm và lưu lỗi sai tự động",
+          "Giáo trình chia rõ 2 nhánh: Giao tiếp đời sống & Tiếng Trung công việc / thương mại",
+          "Lịch học linh hoạt buổi tối & cuối tuần, phù hợp người đi làm bận rộn"
+        ]
       },
-      {
-        "step": "02",
-        "title": "Xếp nhóm tối đa 5 người cùng nhịp",
-        "desc": "Ghép nhóm nhỏ cùng trình độ và nhu cầu giao tiếp dự án để ai cũng có nhiều lượt nói, trao đổi tự nhiên không ngại sai."
+      "stats": [
+        { "value": "Tối đa 5", "label": "Học viên / lớp — đảm bảo ai cũng nói liên tục" },
+        { "value": "80%", "label": "Thời lượng thực hành phản xạ & tình huống thật" },
+        { "value": "24/7", "label": "Web App song ngữ luyện phát âm & làm bài tập" },
+        { "value": "1 kèm 1", "label": "Đánh giá đầu vào miễn phí trước khi xếp nhóm" }
+      ],
+      "painPointsSection": {
+        "eyebrow": "Vì sao nhiều người học tiếng Trung mãi vẫn ngại mở miệng?",
+        "title": "Bạn có đang mắc kẹt ở một trong 4 tình huống này?",
+        "items": [
+          {
+            "title": "Nghe không kịp tốc độ người bản xứ",
+            "desc": "Học thuộc từ vựng rời rạc nhưng khi họp dự án, đi công tác hay trao đổi với đối tác Trung Quốc thì không bắt kịp nhịp nói tự nhiên."
+          },
+          {
+            "title": "Nói sai thanh điệu khiến đối phương hiểu nhầm",
+            "desc": "Tiếng Trung lệch 1 thanh điệu là đổi hẳn nghĩa. Tự học qua video hoặc vào lớp đông 15–20 người khiến bạn không được sửa lỗi kịp thời."
+          },
+          {
+            "title": "Ám ảnh chép tay hàng trăm chữ Hán",
+            "desc": "Đi làm cả ngày ở văn phòng/dự án đã mệt, tối về phải chép chữ máy móc khiến bạn nhanh nản và bỏ dở chỉ sau vài tuần."
+          },
+          {
+            "title": "Thiếu môi trường duy trì hàng ngày",
+            "desc": "Một tuần học 2–3 buổi trên lớp là chưa đủ; về nhà không có công cụ ôn tập bài bản nên buổi sau lại quên sạch buổi trước."
+          }
+        ]
       },
-      {
-        "step": "03",
-        "title": "Áp dụng thẳng vào tình huống công việc",
-        "desc": "Thực hành các mẫu câu và cấu trúc diễn đạt gắn với standup, trình bày giải pháp, trao đổi requirement và phản hồi tình huống dự án."
+      "coursesSection": {
+        "eyebrow": "Chương trình đào tạo tại Trang Thi",
+        "title": "Chọn đúng lộ trình sát với mục tiêu công việc của bạn",
+        "subtitle": "Mỗi khóa học đều đi kèm hệ thống bài giảng và bài tập tương tác riêng trên Web App Trang Thi.",
+        "tracks": [
+          {
+            "tag": "Phổ biến nhất",
+            "code": "zh-comm-vi",
+            "title": "Tiếng Trung Giao Tiếp Thực Chiến",
+            "audience": "Người mới bắt đầu hoặc đã học Pinyin nhưng chưa bật được phản xạ nói.",
+            "duration": "24 buổi + 3 tháng dùng Web App",
+            "outcomes": [
+              "Chuẩn hóa phát âm, 4 thanh điệu và biến điệu ngay từ tuần đầu tiên",
+              "Giao tiếp trôi chảy các tình huống đi làm, gặp gỡ, đi lại, sinh hoạt hàng ngày",
+              "Phản xạ gõ Pinyin, đọc hiểu tin nhắn WeChat/Zalo mượt mà không cần chép tay nặng nề"
+            ]
+          },
+          {
+            "tag": "Dân IT / Kinh doanh",
+            "code": "zh-trade-vi",
+            "title": "Tiếng Trung Thương Mại & Công Việc",
+            "audience": "Nhân sự làm việc với sếp/khách hàng Trung - Đài, dân kinh doanh, nhập hàng, logistics.",
+            "duration": "24 buổi + 3 tháng dùng Web App",
+            "outcomes": [
+              "Mẫu câu thực chiến: báo giá, đàm phán, chốt đơn, trao đổi tiến độ và xử lý sự cố",
+              "Thuật ngữ công sở, văn hóa giao tiếp và cách nhắn tin chuyên nghiệp với đối tác",
+              "Thực hành nhập vai (Role-play) trực tiếp theo đúng ngành nghề của học viên"
+            ]
+          },
+          {
+            "tag": "Tiết kiệm nhất",
+            "code": "zh-combo",
+            "title": "Combo Giao Tiếp + Thương Mại Toàn Diện",
+            "audience": "Người đi làm muốn xây nền chắc và ứng dụng thẳng vào công việc tăng thu nhập.",
+            "duration": "48 buổi + Truy cập Web App trọn lộ trình",
+            "outcomes": [
+              "Đi từ con số 0 đến giao tiếp tự tin trong cả đời sống lẫn môi trường kinh doanh",
+              "Theo dõi sát sao điểm số và bảng tổng hợp lỗi sai cá nhân sau từng bài học",
+              "Ưu đãi học phí tốt nhất kèm hỗ trợ sửa mẫu câu thực tế trong công việc"
+            ]
+          }
+        ]
+      },
+      "appShowcase": {
+        "eyebrow": "Lợi thế độc quyền của học viên Trang Thi",
+        "title": "Không chỉ học trên lớp — bạn có sẵn Web App Song Ngữ để luyện 15 phút mỗi ngày",
+        "desc": "Đội ngũ Trang Thi phát triển riêng nền tảng web học tập tương thích cả điện thoại lẫn máy tính, giải quyết triệt để tình trạng \"học xong về nhà quên sạch\".",
+        "features": [
+          {
+            "title": "Nghe phát âm chuẩn & lặp lại từng câu",
+            "desc": "Bấm nghe trực tiếp từng cụm từ, hội thoại có phiên âm Pinyin và nghĩa tiếng Việt rõ ràng."
+          },
+          {
+            "title": "Bài tập tương tác chấm điểm tức thì",
+            "desc": "Làm nhanh trắc nghiệm nghe-hiểu và ghép câu ngay sau mỗi buổi học để khóa chặt kiến thức."
+          },
+          {
+            "title": "Tự động lưu nhật ký lỗi sai cá nhân",
+            "desc": "Hệ thống ghi nhận chính xác những câu bạn hay nhầm để giáo viên kèm sát và sửa triệt để ở buổi học kế tiếp."
+          }
+        ],
+        "demoCard": {
+          "header": "Mô phỏng bài học trên trangthi.sportaiv.com",
+          "courseTag": "Bài 04 • Trao đổi tiến độ công việc",
+          "zhText": "这个项目的进度非常顺利，我们明天可以交付。",
+          "pinyin": "Zhège xiàngmù de jìndù fēicháng shùnlì, wǒmen míngtiān kěyǐ jiāofù.",
+          "viText": "Tiến độ dự án này rất thuận lợi, ngày mai chúng tôi có thể bàn giao.",
+          "scoreBadge": "Điểm phản xạ: 9/10",
+          "note": "Lưu ý thanh điệu: 顺利 (shùnlì - thanh 4 dứt khoát)"
+        }
+      },
+      "comparison": {
+        "title": "So sánh mô hình Trang Thi với các cách học phổ biến",
+        "headers": ["Tiêu chí", "Trang Thi (Nhóm 5 người + App)", "Trung tâm đông người", "Tự học qua YouTube / App rời"],
+        "rows": [
+          ["Sĩ số lớp", "Tối đa 5 học viên", "15 – 25 học viên", "Học một mình"],
+          ["Chỉnh phát âm & thanh điệu", "Sửa trực tiếp từng người mỗi buổi", "Ít có thời gian sửa kỹ", "Không ai kiểm tra lỗi sai"],
+          ["Công cụ luyện ngoài giờ", "Web App riêng đồng bộ bài học", "Chỉ có sách giấy / PDF", "Rời rạc, dễ mất phương hướng"],
+          ["Tính ứng dụng công việc", "Bám sát tình huống thực tế", "Nặng lý thuyết & thi chứng chỉ", "Khó áp dụng vào giao tiếp thật"]
+        ]
+      },
+      "journey": {
+        "title": "Lộ trình 4 bước từ lúc đăng ký đến khi tự tin giao tiếp",
+        "steps": [
+          { "step": "01", "title": "Test 1-1 miễn phí (15 phút)", "desc": "Giáo viên đánh giá khả năng phát âm, mục tiêu công việc và tư vấn lộ trình phù hợp nhất." },
+          { "step": "02", "title": "Nhận tài khoản Web App 7 ngày", "desc": "Trải nghiệm trực tiếp hệ thống bài học song ngữ trên điện thoại hoặc máy tính trước khi đóng phí." },
+          { "step": "03", "title": "Xếp nhóm tối đa 5 người", "desc": "Ghép cùng nhóm đồng đều trình độ và khung giờ thuận tiện ngoài giờ hành chính." },
+          { "step": "04", "title": "Thực chiến 2 chiều & theo dõi tiến độ", "desc": "Luyện nói liên tục trên lớp, ôn nhanh 15 phút/ngày trên App và nhận báo cáo lỗi sai chi tiết." }
+        ]
+      },
+      "testimonials": {
+        "title": "Học viên đi làm nói gì sau khi học cùng Trang Thi?",
+        "items": [
+          {
+            "quote": "Mình làm dự án phần mềm ở Đà Nẵng, hay phải đọc tài liệu và họp nhanh với đối tác Đài Loan. Học nhóm 5 người nên buổi nào cũng được nói liên tục, lại có Web App mở lên nghe lại lúc nghỉ trưa nên nhớ từ nhanh hơn hẳn.",
+            "name": "Anh Minh Khoa",
+            "role": "BA / Quản lý dự án IT — Đà Nẵng"
+          },
+          {
+            "quote": "Trước tự học Pinyin trên mạng mà nói đối tác toàn không hiểu vì sai thanh điệu. Vào lớp cô sửa từng âm, dạy thẳng mẫu câu báo giá với đặt hàng nên sau 2 tháng mình tự chat và gọi WeChat chốt đơn được luôn.",
+            "name": "Chị Minh Anh",
+            "role": "Kinh doanh & Nhập hàng — Học viên Combo Tiếng Trung"
+          },
+          {
+            "quote": "Điểm mình thích nhất là không bắt chép chữ Hán quá nặng mà tập trung vào nghe-nói và gõ máy tính. Lịch học buổi tối cũng dễ sắp xếp khi công ty vào đợt bận.",
+            "name": "Anh Quốc Huy",
+            "role": "Kỹ sư phần mềm — FPT Complex Đà Nẵng"
+          }
+        ]
+      },
+      "pricing": {
+        "title": "Bắt đầu trải nghiệm trước — hài lòng rồi mới đăng ký lớp",
+        "subtitle": "Cam kết minh bạch lộ trình và học phí ngay trong buổi tư vấn 1-1.",
+        "plans": [
+          {
+            "name": "Gói Trải Nghiệm",
+            "price": "Miễn phí",
+            "unit": "Dành cho học viên mới",
+            "highlight": false,
+            "features": [
+              "Buổi Test phản xạ & định hướng 1-1 (15 phút)",
+              "Tài khoản trải nghiệm Web App song ngữ 7 ngày",
+              "Nhận bộ lộ trình tự luyện theo mục tiêu công việc"
+            ],
+            "cta": "Đăng ký trải nghiệm ngay"
+          },
+          {
+            "name": "Combo Giao Tiếp + Thương Mại",
+            "price": "Ưu đãi đăng ký sớm",
+            "unit": "Tiết kiệm hơn so với đóng từng khóa lẻ",
+            "highlight": true,
+            "features": [
+              "Trọn bộ 2 khóa Giao tiếp & Thương mại (nhóm tối đa 5 người)",
+              "Cấp tài khoản Web App Trang Thi xuyên suốt lộ trình",
+              "Giáo viên kèm sát lỗi sai & hỗ trợ mẫu câu công việc thực tế",
+              "Hỗ trợ bảo lưu hoặc ôn tập trên App khi bận công tác/dự án"
+            ],
+            "cta": "Nhận báo giá & lịch khai giảng"
+          }
+        ]
+      },
+      "form": {
+        "title": "Đăng ký Test 1-1 & Mở App 7 ngày miễn phí",
+        "subtitle": "Để lại thông tin bên dưới, team Trang Thi sẽ nhắn Zalo gửi lịch test linh hoạt ngoài giờ làm.",
+        "nameLabel": "Họ và tên *",
+        "namePlaceholder": "VD: Nguyễn Văn Nam",
+        "phoneLabel": "Số điện thoại (Zalo) *",
+        "phonePlaceholder": "VD: 0905123456",
+        "roleLabel": "Nhu cầu / Đối tượng hiện tại",
+        "roles": [
+          "Nhân sự IT / FPT Software / Văn phòng",
+          "Kinh doanh / Nhập hàng / Thương mại",
+          "Sinh viên chuẩn bị đi làm",
+          "Học từ đầu để giao tiếp & du lịch"
+        ],
+        "bottleneckLabel": "Khóa học bạn quan tâm nhất",
+        "bottlenecks": [
+          "Tiếng Trung Giao Tiếp Thực Chiến",
+          "Tiếng Trung Thương Mại & Công Việc",
+          "Combo Tiếng Trung (Giao tiếp + Thương mại)",
+          "Cần tư vấn test trình độ trước khi chọn"
+        ],
+        "submitText": "Giữ suất Test 1-1 & Dùng thử App",
+        "submittingText": "Đang gửi thông tin...",
+        "privacyNote": "Cam kết không spam, không gọi điện làm phiền trong giờ làm việc.",
+        "errorInvalid": "Vui lòng nhập họ tên và số điện thoại Zalo hợp lệ (9–11 chữ số).",
+        "errorNetwork": "Kết nối tạm gián đoạn. Bạn có thể bấm gửi lại hoặc nhắn trực tiếp Zalo bên dưới.",
+        "successTitle": "Đăng ký thành công!",
+        "successDesc": "Thông tin của bạn đã được lưu. Team Trang Thi sẽ liên hệ qua Zalo trong thời gian sớm nhất, hoặc bạn bấm nút dưới để chọn lịch test ngay.",
+        "successZaloCta": "Mở Zalo nhận lịch Test ngay"
+      },
+      "faqs": [
+        {
+          "q": "Chưa biết gì về tiếng Trung (con số 0) có theo học được không?",
+          "a": "Hoàn toàn được. Trước khi xếp lớp đều có buổi test 1-1 để phân đúng nhóm người mới bắt đầu, học chuẩn Pinyin và thanh điệu ngay từ buổi đầu tiên."
+        },
+        {
+          "q": "Học tiếng Trung có bắt buộc phải viết tay nhiều chữ Hán không?",
+          "a": "Với người đi làm ưu tiên giao tiếp và công việc, chương trình tập trung vào nghe-nói, nhận diện mặt chữ và gõ Pinyin trên điện thoại/máy tính thay vì ép chép tay nặng nề."
+        },
+        {
+          "q": "Lịch học như thế nào nếu công việc hay phải OT hoặc đi công tác?",
+          "a": "Lớp ưu tiên khung giờ tối sau 18h30 hoặc cuối tuần. Nếu bận đột xuất, học viên có sẵn toàn bộ nội dung bài giảng, audio và bài tập tương tác trên Web App để ôn lại mà không bị mất nhịp."
+        },
+        {
+          "q": "Học online hay trực tiếp tại Đà Nẵng?",
+          "a": "Trang Thi có cả lớp học trực tuyến tương tác trực tiếp (tiết kiệm thời gian di chuyển sau giờ làm) và lớp nhóm nhỏ tại Đà Nẵng tùy từng đợt khai giảng."
+        },
+        {
+          "q": "Buổi Test 1-1 và 7 ngày dùng thử Web App có phát sinh chi phí không?",
+          "a": "Hoàn toàn miễn phí. Bạn được trải nghiệm trực tiếp phương pháp dạy và Web App để thấy rõ sự phù hợp trước khi quyết định đăng ký khóa học."
+        },
+        {
+          "q": "Bên Trang Thi có dạy Tiếng Việt cho sếp/đồng nghiệp người Trung Quốc không?",
+          "a": "Có! Anh/chị chỉ cần bấm nút '中文版 (学越南语)' ở góc trên cùng bên phải để gửi trực tiếp trang giới thiệu khóa Tiếng Việt cho đồng nghiệp hoặc đối tác người Trung."
+        }
+      ],
+      "finalCta": {
+        "title": "Chỉ cần 15 phút Test 1-1 để biết chính xác lộ trình phù hợp nhất với bạn",
+        "desc": "Số lượng mỗi nhóm giới hạn tối đa 5 học viên để đảm bảo chất lượng kèm cặp. Đăng ký giữ suất khai giảng đợt gần nhất ngay hôm nay.",
+        "button": "Đăng ký giữ suất ngay"
+      },
+      "mobileSticky": {
+        "zalo": "Nhắn Zalo",
+        "register": "Đăng ký Test 1-1"
       }
-    ]
-  },
-  "form": {
-    "title": "Nhận suất Test 1-1 & Tài khoản App 7 ngày",
-    "subtitle": "Điền 4 thông tin ngắn gọn bên dưới, team sẽ gửi lịch test linh hoạt qua Zalo.",
-    "roles": [
-      "Developer / Tech Lead",
-      "Tester / QA",
-      "BA / PM / BrSE",
-      "Khối vận hành / Khác"
-    ],
-    "bottlenecks": [
-      "Nói phản xạ khi họp / Daily / Client call",
-      "Nghe hiểu nhanh hơn khi họp dự án Global",
-      "Cần môi trường luyện nói đều đặn ngoài giờ làm",
-      "Muốn dùng thử Web App song ngữ tự luyện"
-    ],
-    "submitText": "Nhận lịch Test & Dùng thử App"
-  },
-  "faqs": [
-    {
-      "q": "Buổi Test 1-1 và tài khoản Web App 7 ngày có mất phí không?",
-      "a": "Không mất phí. Anh/chị làm buổi test phản xạ 15 phút và nhận tài khoản trải nghiệm Web App song ngữ Trang Thi 7 ngày để tự đánh giá mức độ phù hợp trước khi quyết định."
     },
-    {
-      "q": "Đang bận sprint hoặc thỉnh thoảng làm thêm giờ thì xử lý sao?",
-      "a": "Các khung giờ trao đổi được bố trí ngoài giờ hành chính, và anh/chị có thể chủ động luyện thêm trên Web App song ngữ để giữ nhịp ngay cả những ngày bận dự án."
-    },
-    {
-      "q": "Nhóm tối đa 5 người có bị lệch trình độ không?",
-      "a": "Trước khi xếp nhóm đều có buổi test 1-1 để phân loại trình độ và mục tiêu giao tiếp, tránh ghép chênh lệch lớn khiến người mới ngại lên tiếng."
-    },
-    {
-      "q": "Hình thức học như thế nào tại Đà Nẵng?",
-      "a": "Có cả lựa chọn học online tương tác trực tiếp và nhóm gặp mặt tại Đà Nẵng tùy từng đợt mở lớp, giúp tiết kiệm thời gian di chuyển sau giờ làm."
+    "zh": {
+      "switchLabel": "Tiếng Việt (Học tiếng Trung)",
+      "headerCta": "预约免费1对1测试",
+      "loginLinkText": "学员登录",
+      "hero": {
+        "badge": "专为在越南（岘港）工作、经商及生活的中国人打造",
+        "headline": "实用越南语小班课 — 轻松攻克6个声调，工作、谈生意、生活交流无障碍",
+        "subheadline": "每班最多5人精品小班 + Trang Thi 专属双语练习 Web App。聚焦高频职场、商务洽谈与本地生活场景，中越双语老师精准纠音，告别哑巴越南语。",
+        "primaryCta": "预约15分钟免费测评 + 7天App体验",
+        "secondaryCta": "Zalo 在线咨询",
+        "highlights": [
+          "最多5人小班授课 — 老师逐一纠正6个声调与地道发音",
+          "免费配套双语 Web App：随时跟读音频、在线测验、自动记录错题",
+          "课程紧贴实战：日常交流、职场管理、工厂/贸易洽谈与租房生活",
+          "支持晚间与周末灵活排课，不耽误白天工作与出差"
+        ]
+      },
+      "stats": [
+        { "value": "最多5人", "label": "精品小班，确保每节课高频开口" },
+        { "value": "80%", "label": "课堂时间为实战对话与情景演练" },
+        { "value": "24/7", "label": "专属双语 Web App 随时复习跟读" },
+        { "value": "1对1", "label": "入学前免费测评与定制学习方案" }
+      ],
+      "painPointsSection": {
+        "eyebrow": "在越南生活或带团队，您是否常遇到这些困扰？",
+        "title": "为什么很多中国人学越南语总是卡在开口这一步？",
+        "items": [
+          {
+            "title": "6个声调分不清，一说出口本地人听不懂",
+            "desc": "越南语声调差一点意思完全不同，靠翻译软件或自学视频很难察觉自己的发音偏差。"
+          },
+          {
+            "title": "听不懂当地口音，沟通全靠翻译很被动",
+            "desc": "在岘港或越南各地谈合作、管理本地员工、日常打车点餐，遇到语速稍快或口音变化就容易卡壳。"
+          },
+          {
+            "title": "工作太忙，传统大班课进度慢又难坚持",
+            "desc": "传统课程偏向枯燥语法，离实际工作和生意场景太远，忙起来缺几节课就彻底跟不上了。"
+          },
+          {
+            "title": "课后缺乏复习工具，学完很快忘光",
+            "desc": "每周只上2-3次课，平时没有系统的双语跟读和听写练习，很难形成真正的语言反射。"
+          }
+        ]
+      },
+      "coursesSection": {
+        "eyebrow": "Trang Thi 核心越南语课程",
+        "title": "按您的实际需求选择专属实战课程",
+        "subtitle": "所有课程均配套 Trang Thi 双语 Web App 课后音频、交互练习与进度追踪。",
+        "tracks": [
+          {
+            "tag": "最受欢迎",
+            "code": "vi-comm-zh",
+            "title": "实用生活越南语（零基础起步）",
+            "audience": "刚来越南工作、外派、定居或希望快速实现日常无障碍沟通的学员。",
+            "duration": "24课时 + 3个月 Web App 权限",
+            "outcomes": [
+              "系统攻克越南语29个字母与6个声调，建立标准发音基础",
+              "熟练掌握租房、点餐、购物、看病、出行、社交等高频场景",
+              "听懂越南本地常用语速，建立独立生活与社交的自信"
+            ]
+          },
+          {
+            "tag": "职场 / 商务",
+            "code": "vi-biz-zh",
+            "title": "商务与职场管理越南语",
+            "audience": "驻越企业高管、工程师、工厂管理者及从事中越贸易的老板与业务人员。",
+            "duration": "24课时 + 3个月 Web App 权限",
+            "outcomes": [
+              "掌握会议沟通、安排工作、项目跟进、报价谈判与客户维护常用表达",
+              "了解越南职场文化与地道表达习惯，提升团队协作效率",
+              "结合学员所在行业（IT、制造、贸易、旅游等）进行真实情景演练"
+            ]
+          },
+          {
+            "tag": "高性价比",
+            "code": "vi-combo",
+            "title": "生活 + 商务越南语全能套餐",
+            "audience": "计划长期在越南发展，希望全面打通日常与工作沟通的学员。",
+            "duration": "48课时 + 全程 Web App 无限复习",
+            "outcomes": [
+              "从零基础直达流利交流，兼顾日常生活与商务职场需求",
+              "每次课后系统自动统计得分与易错点，老师针对性辅导巩固",
+              "享受套餐专属学费优惠，支持工作实务句子润色答疑"
+            ]
+          }
+        ]
+      },
+      "appShowcase": {
+        "eyebrow": "Trang Thi 学员专属技术优势",
+        "title": "不仅是线下/线上授课 — 配套专属双语 Web App 每天15分钟高效巩固",
+        "desc": "无需下载繁琐安装包，手机和电脑打开浏览器即可学习，帮忙碌的上班族利用碎片时间彻底巩固课堂内容。",
+        "features": [
+          {
+            "title": "标准发音逐句跟读",
+            "desc": "每节重点词汇与实用对话均配清晰发音与精准中文释义，随时点读模仿。"
+          },
+          {
+            "title": "互动练习实时评分",
+            "desc": "课后快速完成听力理解与句型匹配测试，立刻检验掌握程度。"
+          },
+          {
+            "title": "智能错题本精准提分",
+            "desc": "系统自动记录您的易错声调与词汇，帮助老师在下节课重点强化。"
+          }
+        ],
+        "demoCard": {
+          "header": "trangthi.sportaiv.com 课堂界面预览",
+          "courseTag": "第04课 • 工作进度与合作沟通",
+          "zhText": "Tiến độ dự án này rất thuận lợi, ngày mai chúng tôi có thể bàn giao.",
+          "pinyin": "中文对照：这个项目的进度非常顺利，我们明天可以交付。",
+          "viText": "发音提示：thuận lợi（重声调收尾短促清晰）",
+          "scoreBadge": "本课得分：9/10",
+          "note": "系统已自动记录本课 1 处易混声调供复习"
+        }
+      },
+      "comparison": {
+        "title": "Trang Thi 实战模式 vs 其他常见学习方式",
+        "headers": ["对比维度", "Trang Thi（5人小班 + App）", "传统语言大班", "零散视频自学"],
+        "rows": [
+          ["班级人数", "严格控制最多5人", "15 – 25人", "独自学习"],
+          ["声调与发音纠正", "每节课逐一精准纠音", "很难照顾到每个人", "无人指正容易读歪"],
+          ["课后复习工具", "专属双语 Web App 同步课程", "仅有纸质课本", "内容零散不成体系"],
+          ["工作实用度", "直接对接职场与商务场景", "偏重应试与书本语法", "难以直接用到对话中"]
+        ]
+      },
+      "journey": {
+        "title": "4步开启您的高效越南语进阶之旅",
+        "steps": [
+          { "step": "01", "title": "15分钟免费1对1测评", "desc": "了解您的当前水平与工作场景需求，制定最贴合的课程建议。" },
+          { "step": "02", "title": "开通7天 Web App 体验", "desc": "先亲身体验双语学习平台与课件质量，满意后再决定正式报名。" },
+          { "step": "03", "title": "匹配同水平5人小班", "desc": "按基础与晚间/周末空闲时间精准分班，开口无压力。" },
+          { "step": "04", "title": "课堂实战 + App 每日巩固", "desc": "高频对话演练结合课后15分钟在线刷题，进步清晰可见。" }
+        ]
+      },
+      "testimonials": {
+        "title": "在越学员真实反馈",
+        "items": [
+          {
+            "quote": "我在岘港负责软件团队管理，以前声调老是发不准。这里5人小班老师纠音很细，而且中文解释清晰，配合Web App每天听15分钟，现在日常安排工作基本不用翻译了。",
+            "name": "陈先生",
+            "role": "IT项目经理 — 岘港"
+          },
+          {
+            "quote": "在越南做采购和贸易，最怕谈价格和交期时理解偏差。商务课直接练我们平时最常用的句子，非常接地气，两个月就能自己跟供应商沟通大部分细节。",
+            "name": "林女士",
+            "role": "中越贸易负责人 — 岘港"
+          },
+          {
+            "quote": "平时经常出差，以前报的班缺课就跟不上。Trang Thi 的 App 把每节课的对话和练习都放在里面，出差在酒店也能复习，这点太实用了。",
+            "name": "周先生",
+            "role": "外派工程师 — 岘港"
+          }
+        ]
+      },
+      "pricing": {
+        "title": "先免费体验，满意再报名",
+        "subtitle": "1对1测评时透明告知课程排期与学费方案，绝无隐形消费。",
+        "plans": [
+          {
+            "name": "新学员体验包",
+            "price": "免费",
+            "unit": "限首次咨询学员",
+            "highlight": false,
+            "features": [
+              "15分钟1对1越南语发音与水平测评",
+              "免费体验双语练习 Web App 7天",
+              "获取专属越南语实战学习规划"
+            ],
+            "cta": "立即预约免费体验"
+          },
+          {
+            "name": "生活 + 商务全能套餐",
+            "price": "早鸟优惠价",
+            "unit": "比单报两期更划算",
+            "highlight": true,
+            "features": [
+              "包含生活实战 + 商务职场双阶段（最多5人小班）",
+              "全程开通 Trang Thi 双语 Web App 账号",
+              "老师持续跟踪错题记录并解答工作实际用语",
+              "出差/加班可通过 App 灵活同步补学进度"
+            ],
+            "cta": "获取课表与套餐报价"
+          }
+        ]
+      },
+      "form": {
+        "title": "预约免费测评 & 7天 App 体验",
+        "subtitle": "留下您的联系方式，老师将通过 Zalo 与您确认方便的时间。",
+        "nameLabel": "您的姓名 / 称呼 *",
+        "namePlaceholder": "例如：王先生 / Kevin",
+        "phoneLabel": "越南手机号 / Zalo *",
+        "phonePlaceholder": "例如：0905123456",
+        "roleLabel": "您目前的身份 / 场景",
+        "roles": [
+          "驻越工程师 / IT / 企业管理",
+          "中越贸易 / 创业 / 投资",
+          "在越南生活 / 长期定居",
+          "零基础兴趣学习"
+        ],
+        "bottleneckLabel": "您最感兴趣的课程",
+        "bottlenecks": [
+          "实用生活越南语（零基础）",
+          "商务与职场管理越南语",
+          "生活 + 商务全能套餐",
+          "先预约1对1测评再决定"
+        ],
+        "submitText": "预约免费1对1测评",
+        "submittingText": "正在提交...",
+        "privacyNote": "严格保护您的隐私，绝不在工作时间电话打扰。",
+        "errorInvalid": "请填写您的姓名及有效的手机号码（9–11位数字）。",
+        "errorNetwork": "网络稍慢，请重试或直接点击下方 Zalo 联系老师。",
+        "successTitle": "预约已提交！",
+        "successDesc": "我们已收到您的信息，老师将尽快通过 Zalo 联系您。您也可以点击下方按钮直接添加 Zalo 选定测评时间。",
+        "successZaloCta": "立即打开 Zalo 预约时间"
+      },
+      "faqs": [
+        {
+          "q": "完全零基础，一点越南语都不会能跟上吗？",
+          "a": "完全可以。开班前都会进行1对1评估，零基础学员会分在同一起步班，由中越双语老师从字母和6个声调手把手带练。"
+        },
+        {
+          "q": "老师能用中文讲解语法和文化差异吗？",
+          "a": "可以。课堂采用中越双语精准讲解难点，帮助您快速理解逻辑，同时保证80%的时间引导您用越南语开口实战。"
+        },
+        {
+          "q": "平时工作忙、经常加班或出差怎么办？",
+          "a": "课程主要安排在晚间或周末。如遇临时出差，您可以直接通过 Trang Thi Web App 随时听音频、做练习，轻松跟上进度。"
+        },
+        {
+          "q": "授课方式是线上还是岘港线下？",
+          "a": "我们同时提供线上实时互动小班（省去下班通勤时间）以及岘港本地线下小班，具体可根据近期开班安排自由选择。"
+        },
+        {
+          "q": "免费测评和7天 App 体验需要额外费用吗？",
+          "a": "完全免费，无任何绑定消费。您可以先体验教学风格和 Web App 实用性再做决定。"
+        },
+        {
+          "q": "有教越南同事或员工学中文的课程吗？",
+          "a": "有的！点击页面右上角的“Tiếng Việt (Học tiếng Trung)”即可切换至面向越南学员的实用中文课程介绍页。"
+        }
+      ],
+      "finalCta": {
+        "title": "只需15分钟免费测评，找到最适合您的越南语实战方案",
+        "desc": "为保证每位学员的开口时间，每班严格限额5人。立即预约本期免费体验名额。",
+        "button": "立即预约体验名额"
+      },
+      "mobileSticky": {
+        "zalo": "Zalo 咨询",
+        "register": "免费预约测评"
+      }
     }
-  ]
+  }
 }
