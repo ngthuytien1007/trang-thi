@@ -18,7 +18,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: 'Bài 1: Chào hỏi, cảm ơn & xin lỗi lịch sự',
         subtitle: 'Nắm vững các mẫu câu mở đầu cuộc trò chuyện và ứng xử lịch sự với đối tác Trung Quốc.',
         duration: '12 phút',
-        videoUrl: 'https://www.youtube.com/watch?v=r667_C_gR5s',
+        videoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
         summaryNotes:
           'Lưu ý biến điệu thanh 3: Khi hai âm tiết mang thanh 3 đi liền nhau như 你好 (nǐ hǎo), chữ đầu đọc thành thanh 2 (ní hǎo).',
         vocab: [
@@ -202,7 +202,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: '第1课：打招呼、感谢与道歉 (Chào hỏi cơ bản)',
         subtitle: '掌握越南语最高频礼貌用语，重点区分问声 (Hỏi) 与跌声 (Ngã)。',
         duration: '14 分钟',
-        videoUrl: 'https://www.youtube.com/watch?v=r667_C_gR5s',
+        videoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
         summaryNotes:
           '发音提示：越南语共有6个声调。Cảm ơn 中的 Cảm 为问声，音调先降后升；Xin lỗi 中的 lỗi 为跌声，发音时声带需短促停顿再高升。',
         vocab: [
@@ -364,7 +364,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: 'Bài 1: Hỏi báo giá sỉ và số lượng đặt tối thiểu',
         subtitle: 'Trao đổi trực tiếp với nhà cung cấp trên 1688 / WeChat về đơn giá và MOQ.',
         duration: '16 phút',
-        videoUrl: 'https://www.youtube.com/watch?v=r667_C_gR5s',
+        videoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
         summaryNotes:
           'Thuật ngữ thực chiến: 报价 (bàojià - báo giá), 起订量 (qǐdìngliàng - số lượng đặt tối thiểu / MOQ), 现货 (xiànhuò - hàng có sẵn).',
         vocab: [
@@ -474,7 +474,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: '第1课：确认交货期与质量要求 (Tiến độ & Chất lượng)',
         subtitle: '在越南工厂或供应链对接中准确表达交期、样品与质检标准。',
         duration: '15 分钟',
-        videoUrl: 'https://www.youtube.com/watch?v=r667_C_gR5s',
+        videoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
         summaryNotes:
           '核心商务词汇：Giao hàng（交货）、Chất lượng（质量）、Hợp đồng（合同）。',
         vocab: [
