@@ -112,7 +112,17 @@ export default function CampaignLandingPage({ config = defaultConfig }: Campaign
         submittedAt: new Date().toISOString(),
       };
 
-      const res = await fetch(config.appsScriptUrl, {
+      // const res = await fetch(config.appsScriptUrl, {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      //   body: JSON.stringify(payload),
+      // });
+
+      const endpointUrl =
+        (import.meta.env.VITE_SHEET_API_URL as string | undefined)?.trim() ||
+        config.appsScriptUrl;
+
+      const res = await fetch(endpointUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
