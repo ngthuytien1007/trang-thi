@@ -1,6 +1,12 @@
 import { CourseData } from '../types';
 
+const DEMO_YT = 'https://www.youtube.com/watch?v=M7lc1UVf-VE';
+const DEMO_MP4 = 'https://www.w3schools.com/html/mov_bbb.mp4';
+
 export const MARKET_COURSES: CourseData[] = [
+  // =========================================================================
+  // KHÓA 1: TIẾNG TRUNG GIAO TIẾP CƠ BẢN (5 BÀI - 2 PHẦN)
+  // =========================================================================
   {
     courseId: 'zh-comm-vi',
     directionLabel: 'Tiếng Việt → 中文',
@@ -18,7 +24,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: 'Bài 1: Chào hỏi, cảm ơn & xin lỗi lịch sự',
         subtitle: 'Nắm vững các mẫu câu mở đầu cuộc trò chuyện và ứng xử lịch sự với đối tác Trung Quốc.',
         duration: '12 phút',
-        videoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
+        videoUrl: DEMO_YT,
         summaryNotes:
           'Lưu ý biến điệu thanh 3: Khi hai âm tiết mang thanh 3 đi liền nhau như 你好 (nǐ hǎo), chữ đầu đọc thành thanh 2 (ní hǎo).',
         vocab: [
@@ -74,7 +80,7 @@ export const MARKET_COURSES: CourseData[] = [
             speechText: '谢谢',
             options: ['对不起 (Xin lỗi)', '不客气 (Không có gì)', '你好 (Xin chào)', '再见 (Tạm biệt)'],
             answerIndex: 1,
-            explanation: '不客气 (bú kèqi) nghĩa là "đừng khách sáo / không có gì", dùng để đáp lại lời cảm ơn.',
+            explanation: '不客气 (bú kèqi) nghĩa là "đừng khách sáo / không có gì".',
           },
           {
             type: 'reading',
@@ -90,11 +96,11 @@ export const MARKET_COURSES: CourseData[] = [
         id: 'bai-2',
         section: 'Phần 1: Chào hỏi & Giao tiếp công sở',
         title: 'Bài 2: Xác nhận công việc & Hỏi thông tin',
-        subtitle: 'Các từ vựng cốt lõi khi trao đổi công việc, học tập và xác nhận đã hiểu yêu cầu.',
+        subtitle: 'Các từ vựng cốt lõi khi trao đổi công việc và xác nhận đã hiểu yêu cầu.',
         duration: '15 phút',
-        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        videoUrl: DEMO_MP4,
         summaryNotes:
-          'Từ 请问 (qǐngwèn - xin hỏi) luôn đặt ở đầu câu để tạo sắc thái lịch sự khi hỏi đường hoặc hỏi thông tin. Bài này dùng trình phát MP4 trực tiếp để test.',
+          'Từ 请问 (qǐngwèn - xin hỏi) luôn đặt ở đầu câu để tạo sắc thái lịch sự khi hỏi đường hoặc hỏi thông tin.',
         vocab: [
           {
             target: '工作',
@@ -145,11 +151,11 @@ export const MARKET_COURSES: CourseData[] = [
       },
       {
         id: 'bai-3',
-        section: 'Phần 2: Lịch hẹn & Thời gian',
+        section: 'Phần 2: Lịch hẹn, Thời gian & Con số',
         title: 'Bài 3: Hẹn lịch họp và xác nhận giờ giấc',
         subtitle: 'Cách nói ngày mai, buổi sáng, buổi chiều và chốt thời gian gặp đối tác.',
-        duration: '10 phút',
-        videoUrl: '',
+        duration: '14 phút',
+        videoUrl: DEMO_YT,
         summaryNotes:
           'Trật tự thời gian trong tiếng Trung đi từ lớn đến nhỏ: Năm → Tháng → Ngày → Buổi → Giờ.',
         vocab: [
@@ -171,6 +177,15 @@ export const MARKET_COURSES: CourseData[] = [
             exampleMeaning: 'Buổi chiều bạn có thời gian không?',
             enableWriting: true,
           },
+          {
+            target: '开会',
+            phonetic: 'kāihuì',
+            meaning: 'Họp / Mở cuộc họp',
+            example: '经理正在开会。',
+            examplePhonetic: 'Jīnglǐ zhèngzài kāihuì.',
+            exampleMeaning: 'Giám đốc đang họp.',
+            enableWriting: true,
+          },
         ],
         quizzes: [
           {
@@ -181,10 +196,433 @@ export const MARKET_COURSES: CourseData[] = [
             answerIndex: 2,
             explanation: '明天 (míngtiān) nghĩa là ngày mai.',
           },
+          {
+            type: 'reading',
+            question: 'Từ "开会" có nghĩa là gì?',
+            promptText: '开会',
+            options: ['Đi làm', 'Tan làm', 'Họp', 'Nghỉ phép'],
+            answerIndex: 2,
+            explanation: '开会 (kāihuì) nghĩa là họp, tổ chức cuộc họp.',
+          },
+        ],
+      },
+      {
+        id: 'bai-4',
+        section: 'Phần 2: Lịch hẹn, Thời gian & Con số',
+        title: 'Bài 4: Giới thiệu bản thân & Chức vụ',
+        subtitle: 'Tự tin giới thiệu tên, công ty và vị trí công việc trong buổi gặp mặt đầu tiên.',
+        duration: '11 phút',
+        videoUrl: '',
+        summaryNotes:
+          'Cấu trúc cơ bản: 我是 [Tên/Chức vụ] (Tôi là...), 我在 [Tên công ty] 工作 (Tôi làm việc tại...).',
+        vocab: [
+          {
+            target: '公司',
+            phonetic: 'gōngsī',
+            meaning: 'Công ty',
+            example: '我们公司在岘港。',
+            examplePhonetic: 'Wǒmen gōngsī zài Xiàngǎng.',
+            exampleMeaning: 'Công ty chúng tôi ở Đà Nẵng.',
+            enableWriting: true,
+          },
+          {
+            target: '经理',
+            phonetic: 'jīnglǐ',
+            meaning: 'Giám đốc / Quản lý',
+            example: '这是我们的王经理。',
+            examplePhonetic: 'Zhè shì wǒmen de Wáng jīnglǐ.',
+            exampleMeaning: 'Đây là Giám đốc Vương của chúng tôi.',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: 'Nghe và chọn nghĩa đúng:',
+            speechText: '公司',
+            options: ['Nhà máy', 'Công ty', 'Khách sạn', 'Sân bay'],
+            answerIndex: 1,
+            explanation: '公司 (gōngsī) nghĩa là công ty.',
+          },
+        ],
+      },
+      {
+        id: 'bai-5',
+        section: 'Phần 2: Lịch hẹn, Thời gian & Con số',
+        title: 'Bài 5: Liên hệ WeChat & Gửi tài liệu',
+        subtitle: 'Mẫu câu xin kết bạn WeChat và nhắc gửi file báo cáo qua tin nhắn.',
+        duration: '13 phút',
+        videoUrl: DEMO_MP4,
+        summaryNotes:
+          '加微信 (jiā Wēixìn) là cụm từ cực kỳ phổ biến khi làm việc với người Trung Quốc.',
+        vocab: [
+          {
+            target: '微信',
+            phonetic: 'Wēixìn',
+            meaning: 'WeChat',
+            example: '我们可以加一下微信吗？',
+            examplePhonetic: 'Wǒmen kěyǐ jiā yíxià Wēixìn ma?',
+            exampleMeaning: 'Chúng ta có thể kết bạn WeChat được không?',
+            enableWriting: true,
+          },
+          {
+            target: '文件',
+            phonetic: 'wénjiàn',
+            meaning: 'Tài liệu / Tập tin',
+            example: '请把文件发给我。',
+            examplePhonetic: 'Qǐng bǎ wénjiàn fā gěi wǒ.',
+            exampleMeaning: 'Vui lòng gửi tài liệu cho tôi.',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: 'Nghe và chọn nghĩa tiếng Việt:',
+            speechText: '文件',
+            options: ['Tài liệu / File', 'Điện thoại', 'Máy tính', 'Hóa đơn'],
+            answerIndex: 0,
+            explanation: '文件 (wénjiàn) nghĩa là tài liệu hoặc file văn bản.',
+          },
         ],
       },
     ],
   },
+
+  // =========================================================================
+  // KHÓA 2: TIẾNG TRUNG THƯƠNG MẠI & NHẬP HÀNG (4 BÀI - 2 PHẦN)
+  // =========================================================================
+  {
+    courseId: 'zh-trade-vi',
+    directionLabel: 'Tiếng Việt → 中文',
+    levelTag: 'Chuyên ngành • Thương mại & Nhập hàng',
+    title: 'Tiếng Trung Thương Mại: Báo Giá, Đặt Hàng & Làm Việc Với Xưởng',
+    description:
+      'Bộ từ vựng và mẫu câu thực chiến dành cho dân buôn, mua hàng Trung Quốc: hỏi giá sỉ, MOQ, thời gian giao hàng và kiểm hàng.',
+    uiLang: 'vi',
+    speechLang: 'zh-CN',
+    hasHanziPractice: true,
+    lessons: [
+      {
+        id: 'bai-1',
+        section: 'Phần 1: Hỏi giá & Điều kiện đặt hàng (MOQ)',
+        title: 'Bài 1: Hỏi báo giá sỉ và số lượng đặt tối thiểu',
+        subtitle: 'Trao đổi trực tiếp với nhà cung cấp trên 1688 / WeChat về đơn giá và MOQ.',
+        duration: '16 phút',
+        videoUrl: DEMO_YT,
+        summaryNotes:
+          'Thuật ngữ thực chiến: 报价 (bàojià - báo giá), 起订量 (qǐdìngliàng - số lượng đặt tối thiểu / MOQ), 现货 (xiànhuò - hàng có sẵn).',
+        vocab: [
+          {
+            target: '报价',
+            phonetic: 'bàojià',
+            meaning: 'Báo giá',
+            example: '请发给我最新的报价单。',
+            examplePhonetic: 'Qǐng fā gěi wǒ zuìxīn de bàojiàdān.',
+            exampleMeaning: 'Vui lòng gửi cho tôi bảng báo giá mới nhất.',
+            enableWriting: true,
+          },
+          {
+            target: '起订量',
+            phonetic: 'qǐdìngliàng',
+            meaning: 'Số lượng đặt tối thiểu (MOQ)',
+            example: '这款产品的起订量是多少？',
+            examplePhonetic: 'Zhè kuǎn chǎnpǐn de qǐdìngliàng shì duōshao?',
+            exampleMeaning: 'Số lượng đặt tối thiểu của mẫu sản phẩm này là bao nhiêu?',
+            enableWriting: true,
+          },
+          {
+            target: '现货',
+            phonetic: 'xiànhuò',
+            meaning: 'Hàng có sẵn trong kho',
+            example: '仓库现在有现货吗？',
+            examplePhonetic: 'Cāngkù xiànzài yǒu xiànhuò ma?',
+            exampleMeaning: 'Trong kho hiện tại có hàng sẵn không?',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: 'Nghe thuật ngữ thương mại và chọn nghĩa đúng:',
+            speechText: '起订量',
+            options: ['Số lượng đặt tối thiểu (MOQ)', 'Phí vận chuyển', 'Hàng có sẵn', 'Hợp đồng'],
+            answerIndex: 0,
+            explanation: '起订量 (qǐdìngliàng) tương đương MOQ trong xuất nhập khẩu.',
+          },
+          {
+            type: 'reading',
+            question: 'Khi muốn hỏi xưởng "Có hàng sẵn không?", bạn dùng từ nào?',
+            promptText: 'xiànhuò',
+            options: ['报价', '现货', '起订量', '工作'],
+            answerIndex: 1,
+            explanation: '现货 (xiànhuò) nghĩa là hàng có sẵn, có thể xuất kho ngay.',
+          },
+        ],
+      },
+      {
+        id: 'bai-2',
+        section: 'Phần 1: Hỏi giá & Điều kiện đặt hàng (MOQ)',
+        title: 'Bài 2: Đàm phán chiết khấu & Đặt hàng mẫu',
+        subtitle: 'Cách xin giảm giá khi nhập số lượng lớn và yêu cầu xưởng gửi mẫu test.',
+        duration: '14 phút',
+        videoUrl: DEMO_MP4,
+        summaryNotes:
+          '便宜一点 (piányi yìdiǎn - rẻ hơn một chút) là câu mở đầu kinh điển khi thương lượng giá.',
+        vocab: [
+          {
+            target: '样品',
+            phonetic: 'yàngpǐn',
+            meaning: 'Hàng mẫu',
+            example: '我们可以先寄样品吗？',
+            examplePhonetic: 'Wǒmen kěyǐ xiān jì yàngpǐn ma?',
+            exampleMeaning: 'Chúng tôi có thể gửi hàng mẫu trước không?',
+            enableWriting: true,
+          },
+          {
+            target: '折扣',
+            phonetic: 'zhékòu',
+            meaning: 'Chiết khấu / Giảm giá',
+            example: '订一千件有什么折扣吗？',
+            examplePhonetic: 'Dìng yìqiān jiàn yǒu shénme zhékòu ma?',
+            exampleMeaning: 'Đặt 1.000 cái có chiết khấu gì không?',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: 'Nghe và chọn nghĩa của thuật ngữ sau:',
+            speechText: '样品',
+            options: ['Hàng tồn kho', 'Hàng mẫu', 'Hóa đơn', 'Tiền cọc'],
+            answerIndex: 1,
+            explanation: '样品 (yàngpǐn) là hàng mẫu dùng để kiểm tra chất lượng trước khi đặt lớn.',
+          },
+        ],
+      },
+      {
+        id: 'bai-3',
+        section: 'Phần 2: Thanh toán, Vận chuyển & Khiếu nại',
+        title: 'Bài 3: Chốt tiến độ giao hàng & Cước vận chuyển',
+        subtitle: 'Hỏi ngày xuất xưởng, lấy mã vận đơn nội địa và gửi hàng ra kho ký gửi.',
+        duration: '15 phút',
+        videoUrl: DEMO_YT,
+        summaryNotes:
+          'Cụm từ cần nhớ: 发货 (fāhuò - gửi hàng), 运费 (yùnfèi - cước vận chuyển), 快递单号 (kuàidì dānhào - mã vận đơn).',
+        vocab: [
+          {
+            target: '发货',
+            phonetic: 'fāhuò',
+            meaning: 'Gửi hàng / Phát hàng',
+            example: '付款后几天可以发货？',
+            examplePhonetic: 'Fùkuǎn hòu jǐ tiān kěyǐ fāhuò?',
+            exampleMeaning: 'Sau khi thanh toán mấy ngày có thể gửi hàng?',
+            enableWriting: true,
+          },
+          {
+            target: '运费',
+            phonetic: 'yùnfèi',
+            meaning: 'Phí vận chuyển',
+            example: '这个价格包含运费吗？',
+            examplePhonetic: 'Zhège jiàgé bāohán yùnfèi ma?',
+            exampleMeaning: 'Giá này đã bao gồm phí vận chuyển chưa?',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: 'Nghe và chọn nghĩa đúng:',
+            speechText: '运费',
+            options: ['Thuế nhập khẩu', 'Phí vận chuyển', 'Tiền đặt cọc', 'Giá bán lẻ'],
+            answerIndex: 1,
+            explanation: '运费 (yùnfèi) là cước/phí vận chuyển.',
+          },
+        ],
+      },
+      {
+        id: 'bai-4',
+        section: 'Phần 2: Thanh toán, Vận chuyển & Khiếu nại',
+        title: 'Bài 4: Xử lý hàng lỗi, thiếu hàng & Đổi trả',
+        subtitle: 'Trao đổi thẳng thắn với xưởng khi kiểm hàng phát hiện sai mẫu hoặc hư hỏng.',
+        duration: '12 phút',
+        videoUrl: '',
+        summaryNotes:
+          'Khi khiếu nại hàng lỗi luôn đính kèm ảnh/video bóc hàng và dùng cụm 退货 (tuìhuò - trả hàng) hoặc 补发 (bǔfā - gửi bù).',
+        vocab: [
+          {
+            target: '退货',
+            phonetic: 'tuìhuò',
+            meaning: 'Trả hàng',
+            example: '这批货有质量问题，我们要退货。',
+            examplePhonetic: 'Zhè pī huò yǒu zhìliàng wèntí, wǒmen yào tuìhuò.',
+            exampleMeaning: 'Lô hàng này có vấn đề chất lượng, chúng tôi muốn trả hàng.',
+            enableWriting: true,
+          },
+          {
+            target: '补发',
+            phonetic: 'bǔfā',
+            meaning: 'Gửi bù hàng thiếu',
+            example: '少了十件，请尽快补发。',
+            examplePhonetic: 'Shǎo le shí jiàn, qǐng jǐnkuài bǔfā.',
+            exampleMeaning: 'Thiếu 10 cái, vui lòng gửi bù sớm nhất có thể.',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'reading',
+            question: 'Từ "补发" dùng trong tình huống nào?',
+            promptText: '补发',
+            options: ['Đặt thêm hàng mới', 'Yêu cầu gửi bù hàng bị thiếu', 'Hủy đơn hàng', 'Xin giảm giá'],
+            answerIndex: 1,
+            explanation: '补发 (bǔfā) nghĩa là gửi bù số lượng hàng bị thiếu hoặc hỏng.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // =========================================================================
+  // KHÓA 3: LUYỆN THI HSK 1-2 CẤP TỐC (3 BÀI - 2 PHẦN)
+  // =========================================================================
+  {
+    courseId: 'zh-hsk1-vi',
+    directionLabel: 'Tiếng Việt → 中文',
+    levelTag: 'Chứng chỉ • HSK 1-2 Cấp tốc',
+    title: 'Luyện Thi HSK 1-2 & Thực Hành Viết Bộ Thủ Chữ Hán',
+    description:
+      'Hệ thống 150+ từ vựng cốt lõi HSK 1-2, luyện viết chữ Hán theo đúng quy tắc bút thuận và giải đề nghe đọc chuẩn format.',
+    uiLang: 'vi',
+    speechLang: 'zh-CN',
+    hasHanziPractice: true,
+    lessons: [
+      {
+        id: 'bai-1',
+        section: 'Phần 1: Số đếm, Gia đình & Động từ cơ bản',
+        title: 'Bài 1: Số đếm từ 1 đến 10 & Cách đọc số điện thoại',
+        subtitle: 'Nắm chắc bảng số đếm HSK 1 và quy tắc đọc số 1 là "yāo" trong số điện thoại.',
+        duration: '11 phút',
+        videoUrl: DEMO_YT,
+        summaryNotes:
+          'Trong số điện thoại và số phòng, số 1 (一) thường đọc là yāo thay vì yī để tránh nhầm với số 7 (qī).',
+        vocab: [
+          {
+            target: '电话',
+            phonetic: 'diànhuà',
+            meaning: 'Điện thoại',
+            example: '你的电话号码是多少？',
+            examplePhonetic: 'Nǐ de diànhuà hàomǎ shì duōshao?',
+            exampleMeaning: 'Số điện thoại của bạn là bao nhiêu?',
+            enableWriting: true,
+          },
+          {
+            target: '朋友',
+            phonetic: 'péngyou',
+            meaning: 'Bạn bè',
+            example: '他是我的好朋友。',
+            examplePhonetic: 'Tā shì wǒ de hǎo péngyou.',
+            exampleMeaning: 'Anh ấy là bạn thân của tôi.',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: 'Nghe và chọn nghĩa của từ HSK 1 sau:',
+            speechText: '朋友',
+            options: ['Giáo viên', 'Bạn bè', 'Học sinh', 'Bác sĩ'],
+            answerIndex: 1,
+            explanation: '朋友 (péngyou) nghĩa là bạn bè.',
+          },
+        ],
+      },
+      {
+        id: 'bai-2',
+        section: 'Phần 1: Số đếm, Gia đình & Động từ cơ bản',
+        title: 'Bài 2: Động từ học tập & Sinh hoạt (学, 写, 听, 说)',
+        subtitle: 'Luyện viết 4 động từ cốt lõi nhất trong đề thi HSK 1.',
+        duration: '13 phút',
+        videoUrl: DEMO_MP4,
+        summaryNotes:
+          'Kết hợp với 汉语 (Hànyǔ - tiếng Hán): 学汉语 (học tiếng Hán), 说汉语 (nói tiếng Hán), 写汉字 (viết chữ Hán).',
+        vocab: [
+          {
+            target: '学习',
+            phonetic: 'xuéxí',
+            meaning: 'Học tập',
+            example: '我每天学习中文。',
+            examplePhonetic: 'Wǒ měitiān xuéxí Zhōngwén.',
+            exampleMeaning: 'Mỗi ngày tôi đều học tiếng Trung.',
+            enableWriting: true,
+          },
+          {
+            target: '汉字',
+            phonetic: 'Hànzì',
+            meaning: 'Chữ Hán',
+            example: '我会写这个汉字。',
+            examplePhonetic: 'Wǒ huì xiě zhège Hànzì.',
+            exampleMeaning: 'Tôi biết viết chữ Hán này.',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'reading',
+            question: 'Câu "我会写汉字" có nghĩa là gì?',
+            promptText: '我会写汉字',
+            options: ['Tôi thích nghe nhạc', 'Tôi biết viết chữ Hán', 'Tôi đang đọc sách', 'Tôi đi học'],
+            answerIndex: 1,
+            explanation: '会 (biết) + 写 (viết) + 汉字 (chữ Hán).',
+          },
+        ],
+      },
+      {
+        id: 'bai-3',
+        section: 'Phần 2: Luyện đề Nghe - Đọc HSK 1',
+        title: 'Bài 3: Tổng ôn câu hỏi nghi vấn (吗, 什么, 哪儿)',
+        subtitle: 'Phân biệt nhanh các đại từ nghi vấn hay gặp nhất trong phần đọc hiểu HSK.',
+        duration: '15 phút',
+        videoUrl: '',
+        summaryNotes:
+          '吗 (ma) đặt cuối câu hỏi Có/Không; 什么 (shénme - cái gì); 哪儿 (nǎr - ở đâu).',
+        vocab: [
+          {
+            target: '什么',
+            phonetic: 'shénme',
+            meaning: 'Cái gì',
+            example: '你叫什么名字？',
+            examplePhonetic: 'Nǐ jiào shénme míngzi?',
+            exampleMeaning: 'Bạn tên là gì?',
+            enableWriting: true,
+          },
+          {
+            target: '名字',
+            phonetic: 'míngzi',
+            meaning: 'Tên',
+            example: '我的名字叫阿成。',
+            examplePhonetic: 'Wǒ de míngzi jiào Āchéng.',
+            exampleMeaning: 'Tên tôi là A Thành.',
+            enableWriting: true,
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: 'Nghe và chọn nghĩa đúng:',
+            speechText: '名字',
+            options: ['Tuổi tác', 'Tên', 'Quê quán', 'Nghề nghiệp'],
+            answerIndex: 1,
+            explanation: '名字 (míngzi) nghĩa là tên.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // =========================================================================
+  // KHÓA 4: TIẾNG VIỆT GIAO TIẾP CHO NGƯỜI TRUNG (5 BÀI - 2 PHẦN)
+  // =========================================================================
   {
     courseId: 'vi-comm-zh',
     directionLabel: '中文 → Tiếng Việt',
@@ -202,7 +640,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: '第1课：打招呼、感谢与道歉 (Chào hỏi cơ bản)',
         subtitle: '掌握越南语最高频礼貌用语，重点区分问声 (Hỏi) 与跌声 (Ngã)。',
         duration: '14 分钟',
-        videoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
+        videoUrl: DEMO_YT,
         summaryNotes:
           '发音提示：越南语共有6个声调。Cảm ơn 中的 Cảm 为问声，音调先降后升；Xin lỗi 中的 lỗi 为跌声，发音时声带需短促停顿再高升。',
         vocab: [
@@ -284,11 +722,65 @@ export const MARKET_COURSES: CourseData[] = [
       },
       {
         id: 'bai-2',
-        section: '第二章：餐饮与出行实用场景',
-        title: '第2课：越南咖啡馆点单与结账 (Gọi đồ uống)',
-        subtitle: '学会用地道越南语点一杯冰炼乳咖啡并询问价格。',
+        section: '第一章：日常问候与礼貌表达',
+        title: '第2课：称呼礼仪 (Anh / Chị / Em) 与自我介绍',
+        subtitle: '越南语称呼非常讲究年龄辈分，学会正确使用 Anh, Chị, Em 拉近距离。',
         duration: '12 分钟',
-        videoUrl: '',
+        videoUrl: DEMO_MP4,
+        summaryNotes:
+          '对年长男性称 Anh，年长女性称 Chị，年轻者称 Em。商务正式场合可用 Tôi（我）。',
+        vocab: [
+          {
+            target: 'Tôi tên là...',
+            phonetic: '平声 + 平声 + 玄声',
+            meaning: '我叫……',
+            example: 'Xin chào, tôi tên là Minh.',
+            examplePhonetic: '自我介绍常用句型',
+            exampleMeaning: '你好，我叫阿明。',
+            enableWriting: false,
+          },
+          {
+            target: 'Người Trung Quốc',
+            phonetic: '玄声 + 平声 + 锐声',
+            meaning: '中国人',
+            example: 'Tôi là người Trung Quốc.',
+            examplePhonetic: '介绍国籍',
+            exampleMeaning: '我是中国人。',
+            enableWriting: false,
+          },
+        ],
+        dialogues: [
+          {
+            speaker: 'A',
+            text: 'Chào anh, anh tên là gì ạ?',
+            phonetic: '礼貌询问名字',
+            translation: '您好，请问您叫什么名字？',
+          },
+          {
+            speaker: 'B',
+            text: 'Chào em, anh tên là Vương. Anh là người Trung Quốc.',
+            phonetic: '回应并介绍国籍',
+            translation: '你好，我叫小王，我是中国人。',
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: '听录音，选择正确含义：',
+            speechText: 'Người Trung Quốc',
+            options: ['越南人', '中国人', '韩国人', '日本人'],
+            answerIndex: 1,
+            explanation: 'Người Trung Quốc 意为“中国人”。',
+          },
+        ],
+      },
+      {
+        id: 'bai-3',
+        section: '第二章：餐饮、购物与出行场景',
+        title: '第3课：越南咖啡馆点单与结账 (Gọi đồ uống)',
+        subtitle: '学会用地道越南语点一杯冰炼乳咖啡并询问价格。',
+        duration: '13 分钟',
+        videoUrl: DEMO_YT,
         summaryNotes:
           '点单句型："Cho tôi một ly + 饮品名称"（请给我一杯……）。结账时常说 "Tính tiền"（买单）。',
         vocab: [
@@ -345,118 +837,66 @@ export const MARKET_COURSES: CourseData[] = [
           },
         ],
       },
-    ],
-  },
-  {
-    courseId: 'zh-trade-vi',
-    directionLabel: 'Tiếng Việt → 中文',
-    levelTag: 'Chuyên ngành • Thương mại & Nhập hàng',
-    title: 'Tiếng Trung Thương Mại: Báo Giá, Đặt Hàng & Làm Việc Với Xưởng',
-    description:
-      'Bộ từ vựng và mẫu câu thực chiến dành cho dân buôn, mua hàng Trung Quốc: hỏi giá sỉ, MOQ, thời gian giao hàng và kiểm hàng.',
-    uiLang: 'vi',
-    speechLang: 'zh-CN',
-    hasHanziPractice: true,
-    lessons: [
       {
-        id: 'bai-1',
-        section: 'Phần 1: Hỏi giá & Điều kiện đặt hàng (MOQ)',
-        title: 'Bài 1: Hỏi báo giá sỉ và số lượng đặt tối thiểu',
-        subtitle: 'Trao đổi trực tiếp với nhà cung cấp trên 1688 / WeChat về đơn giá và MOQ.',
-        duration: '16 phút',
-        videoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
-        summaryNotes:
-          'Thuật ngữ thực chiến: 报价 (bàojià - báo giá), 起订量 (qǐdìngliàng - số lượng đặt tối thiểu / MOQ), 现货 (xiànhuò - hàng có sẵn).',
-        vocab: [
-          {
-            target: '报价',
-            phonetic: 'bàojià',
-            meaning: 'Báo giá',
-            example: '请发给我最新的报价单。',
-            examplePhonetic: 'Qǐng fā gěi wǒ zuìxīn de bàojiàdān.',
-            exampleMeaning: 'Vui lòng gửi cho tôi bảng báo giá mới nhất.',
-            enableWriting: true,
-          },
-          {
-            target: '起订量',
-            phonetic: 'qǐdìngliàng',
-            meaning: 'Số lượng đặt tối thiểu (MOQ)',
-            example: '这款产品的起订量是多少？',
-            examplePhonetic: 'Zhè kuǎn chǎnpǐn de qǐdìngliàng shì duōshao?',
-            exampleMeaning: 'Số lượng đặt tối thiểu của mẫu sản phẩm này là bao nhiêu?',
-            enableWriting: true,
-          },
-          {
-            target: '现货',
-            phonetic: 'xiànhuò',
-            meaning: 'Hàng có sẵn trong kho',
-            example: '仓库现在有现货吗？',
-            examplePhonetic: 'Cāngkù xiànzài yǒu xiànhuò ma?',
-            exampleMeaning: 'Trong kho hiện tại có hàng sẵn không?',
-            enableWriting: true,
-          },
-        ],
-        quizzes: [
-          {
-            type: 'listening',
-            question: 'Nghe thuật ngữ thương mại và chọn nghĩa đúng:',
-            speechText: '起订量',
-            options: ['Số lượng đặt tối thiểu (MOQ)', 'Phí vận chuyển', 'Hàng có sẵn', 'Hợp đồng'],
-            answerIndex: 0,
-            explanation: '起订量 (qǐdìngliàng) tương đương MOQ trong xuất nhập khẩu.',
-          },
-          {
-            type: 'reading',
-            question: 'Khi muốn hỏi xưởng "Có hàng sẵn không?", bạn dùng từ nào?',
-            promptText: 'xiànhuò',
-            options: ['报价', '现货', '起订量', '工作'],
-            answerIndex: 1,
-            explanation: '现货 (xiànhuò) nghĩa là hàng có sẵn, có thể xuất kho ngay.',
-          },
-        ],
-      },
-      {
-        id: 'bai-2',
-        section: 'Phần 2: Thanh toán & Vận chuyển',
-        title: 'Bài 2: Chốt tiến độ giao hàng & Kiểm tra chất lượng',
-        subtitle: 'Mẫu câu hỏi ngày xuất xưởng, gửi hàng ra kho vận chuyển và kiểm hàng lỗi.',
-        duration: '14 phút',
+        id: 'bai-4',
+        section: '第二章：餐饮、购物与出行场景',
+        title: '第4课：打车问路与酒店入住 (Đi taxi & Khách sạn)',
+        subtitle: '掌握在岘港、胡志明或河内打车和办理酒店入住的实用表达。',
+        duration: '11 分钟',
         videoUrl: '',
         summaryNotes:
-          'Cụm từ cần nhớ: 发货 (fāhuò - phát hàng/gửi hàng), 运费 (yùnfèi - cước vận chuyển), 样品 (yàngpǐn - hàng mẫu).',
+          '告诉司机目的地："Cho tôi đi đến + 地点"（请带我去……）。',
         vocab: [
           {
-            target: '发货',
-            phonetic: 'fāhuò',
-            meaning: 'Gửi hàng / Phát hàng',
-            example: '付款后几天可以发货？',
-            examplePhonetic: 'Fùkuǎn hòu jǐ tiān kěyǐ fāhuò?',
-            exampleMeaning: 'Sau khi thanh toán mấy ngày có thể gửi hàng?',
-            enableWriting: true,
+            target: 'Khách sạn',
+            phonetic: '锐声 + 重声',
+            meaning: '酒店 / 宾馆',
+            example: 'Cho tôi về khách sạn.',
+            examplePhonetic: '回酒店',
+            exampleMeaning: '请送我回酒店。',
+            enableWriting: false,
           },
           {
-            target: '样品',
-            phonetic: 'yàngpǐn',
-            meaning: 'Hàng mẫu',
-            example: '我们可以先寄样品吗？',
-            examplePhonetic: 'Wǒmen kěyǐ xiān jì yàngpǐn ma?',
-            exampleMeaning: 'Chúng tôi có thể gửi hàng mẫu trước không?',
-            enableWriting: true,
+            target: 'Sân bay',
+            phonetic: '平声 + 平声',
+            meaning: '机场',
+            example: 'Từ đây ra sân bay mất bao lâu?',
+            examplePhonetic: '询问车程时间',
+            exampleMeaning: '从这里去机场要多久？',
+            enableWriting: false,
+          },
+        ],
+        dialogues: [
+          {
+            speaker: 'Khách (乘客)',
+            text: 'Anh ơi, cho em ra sân bay Đà Nẵng nhé.',
+            phonetic: '前往岘港机场',
+            translation: '师傅，麻烦送我去岘港机场。',
+          },
+          {
+            speaker: 'Tài xế (司机)',
+            text: 'Ok em, khoảng mười lăm phút là tới.',
+            phonetic: '约15分钟到达',
+            translation: '好的，大概15分钟就到。',
           },
         ],
         quizzes: [
           {
             type: 'listening',
-            question: 'Nghe và chọn nghĩa của thuật ngữ sau:',
-            speechText: '样品',
-            options: ['Hàng tồn kho', 'Hàng mẫu', 'Hóa đơn', 'Tiền cọc'],
+            question: '听录音，乘客想去哪里？',
+            speechText: 'Sân bay',
+            options: ['火车站', '机场', '海滩', '超市'],
             answerIndex: 1,
-            explanation: '样品 (yàngpǐn) là hàng mẫu dùng để kiểm tra chất lượng trước khi đặt số lượng lớn.',
+            explanation: 'Sân bay 意为“机场”。',
           },
         ],
       },
     ],
   },
+
+  // =========================================================================
+  // KHÓA 5: TIẾNG VIỆT CÔNG SỞ & QUẢN LÝ XƯỞNG (4 BÀI - 2 PHẦN)
+  // =========================================================================
   {
     courseId: 'vi-biz-zh',
     directionLabel: '中文 → Tiếng Việt',
@@ -474,7 +914,7 @@ export const MARKET_COURSES: CourseData[] = [
         title: '第1课：确认交货期与质量要求 (Tiến độ & Chất lượng)',
         subtitle: '在越南工厂或供应链对接中准确表达交期、样品与质检标准。',
         duration: '15 分钟',
-        videoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
+        videoUrl: DEMO_YT,
         summaryNotes:
           '核心商务词汇：Giao hàng（交货）、Chất lượng（质量）、Hợp đồng（合同）。',
         vocab: [
@@ -528,6 +968,212 @@ export const MARKET_COURSES: CourseData[] = [
             options: ['质量 / 品质', '交货期', '报价单', '付款方式'],
             answerIndex: 0,
             explanation: 'Chất lượng 意为“质量、品质”。',
+          },
+        ],
+      },
+      {
+        id: 'bai-2',
+        section: '第一章：生产进度与质量沟通',
+        title: '第2课：车间管理与加班安排 (Quản lý xưởng & Tăng ca)',
+        subtitle: '用礼貌且清晰的方式与越南员工沟通排班、加班与安全生产。',
+        duration: '14 分钟',
+        videoUrl: DEMO_MP4,
+        summaryNotes:
+          '高频工厂词汇：Tăng ca（加班）、An toàn（安全）、Kiểm tra（检查）。',
+        vocab: [
+          {
+            target: 'Tăng ca',
+            phonetic: '平声 + 平声',
+            meaning: '加班',
+            example: 'Tối nay mọi người có thể tăng ca hai tiếng không?',
+            examplePhonetic: '询问今晚加班',
+            exampleMeaning: '今晚大家可以加班两小时吗？',
+            enableWriting: false,
+          },
+          {
+            target: 'Kiểm tra',
+            phonetic: '问声 + 平声',
+            meaning: '检查 / 检验',
+            example: 'Hãy kiểm tra kỹ trước khi đóng gói.',
+            examplePhonetic: '包装前仔细检查',
+            exampleMeaning: '包装前请仔细检查。',
+            enableWriting: false,
+          },
+        ],
+        dialogues: [
+          {
+            speaker: 'Quản lý (主管)',
+            text: 'Hôm nay đơn hàng gấp, mọi người cố gắng tăng ca nhé.',
+            phonetic: '安排紧急订单加班',
+            translation: '今天订单比较急，大家辛苦加一下班。',
+          },
+          {
+            speaker: 'Tổ trưởng (组长)',
+            text: 'Dạ vâng, em sẽ báo lại với anh em trong tổ ạ.',
+            phonetic: '回复通知组员',
+            translation: '好的，我这就通知组里的同事。',
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: '听录音，选择正确的含义：',
+            speechText: 'Tăng ca',
+            options: ['请假', '加班', '休假', '出差'],
+            answerIndex: 1,
+            explanation: 'Tăng ca 意为“加班”。',
+          },
+        ],
+      },
+      {
+        id: 'bai-3',
+        section: '第二章：财务结算与商务谈判',
+        title: '第3课：发票、付款与银行转账 (Thanh toán & Hóa đơn)',
+        subtitle: '处理越南本地红发票 (Hóa đơn đỏ)、定金与尾款结算沟通。',
+        duration: '12 分钟',
+        videoUrl: '',
+        summaryNotes:
+          '在越南企业财务对接中，Hóa đơn đỏ 指增值税专用发票。',
+        vocab: [
+          {
+            target: 'Thanh toán',
+            phonetic: '平声 + 锐声',
+            meaning: '付款 / 结算',
+            example: 'Bên anh sẽ thanh toán qua chuyển khoản.',
+            examplePhonetic: '银行转账付款',
+            exampleMeaning: '我们这边将通过银行转账付款。',
+            enableWriting: false,
+          },
+          {
+            target: 'Hóa đơn',
+            phonetic: '锐声 + 平声',
+            meaning: '发票 / 账单',
+            example: 'Nhớ xuất hóa đơn cho công ty nhé.',
+            examplePhonetic: '提醒开具发票',
+            exampleMeaning: '记得给公司开具发票。',
+            enableWriting: false,
+          },
+        ],
+        dialogues: [
+          {
+            speaker: 'Kế toán (会计)',
+            text: 'Em đã nhận được tiền thanh toán rồi ạ.',
+            phonetic: '确认收款',
+            translation: '我已经收到货款了。',
+          },
+        ],
+        quizzes: [
+          {
+            type: 'reading',
+            question: '“Hóa đơn” 的中文意思是：',
+            promptText: 'Hóa đơn',
+            options: ['合同', '发票', '样品', '仓库'],
+            answerIndex: 1,
+            explanation: 'Hóa đơn 意为“发票 / 账单”。',
+          },
+        ],
+      },
+    ],
+  },
+
+  // =========================================================================
+  // KHÓA 6: DU LỊCH & ẨM THỰC VIỆT NAM (CHO NGƯỜI TRUNG - 2 BÀI)
+  // =========================================================================
+  {
+    courseId: 'vi-travel-zh',
+    directionLabel: '中文 → Tiếng Việt',
+    levelTag: '兴趣速成 • 旅游与美食',
+    title: '越南自由行速成：岘港、芽庄与胡志明美食出行指南',
+    description:
+      '3天学会自由行必备越南语：机场过关、海鲜排档点餐、买伴手礼砍价，轻松玩转越南。',
+    uiLang: 'zh',
+    speechLang: 'vi-VN',
+    hasHanziPractice: false,
+    lessons: [
+      {
+        id: 'bai-1',
+        section: '第一章：地道美食点单',
+        title: '第1课：牛肉河粉、法棍与海鲜排档 (Ẩm thực Việt Nam)',
+        subtitle: '点出最地道的越南河粉，并学会告诉老板“不要香菜”或“微辣”。',
+        duration: '10 分钟',
+        videoUrl: DEMO_YT,
+        summaryNotes:
+          '实用加减料表达：Không cay（不要辣）、Ít đá（少冰）、Không hành（不要葱）。',
+        vocab: [
+          {
+            target: 'Phở bò',
+            phonetic: '问声 + 玄声',
+            meaning: '越南牛肉河粉',
+            example: 'Cho tôi một tô phở bò, không hành.',
+            examplePhonetic: '点一碗不加葱的牛肉粉',
+            exampleMeaning: '请给我一碗牛肉河粉，不要葱。',
+            enableWriting: false,
+          },
+          {
+            target: 'Không cay',
+            phonetic: '平声 + 平声',
+            meaning: '不要辣',
+            example: 'Làm ơn làm không cay giúp tôi.',
+            examplePhonetic: '请做成不辣的',
+            exampleMeaning: '麻烦帮我做成不辣的。',
+            enableWriting: false,
+          },
+        ],
+        dialogues: [
+          {
+            speaker: 'Khách (游客)',
+            text: 'Chị ơi, cho em hai tô phở bò, không cay nhé.',
+            phonetic: '点两碗不辣的牛肉粉',
+            translation: '老板娘，请给我来两碗牛肉河粉，不要辣。',
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: '听录音，游客对口味有什么要求？',
+            speechText: 'Không cay',
+            options: ['多加辣', '不要辣', '多加冰', '不要糖'],
+            answerIndex: 1,
+            explanation: 'Không cay 意为“不要辣”。',
+          },
+        ],
+      },
+      {
+        id: 'bai-2',
+        section: '第一章：地道美食点单',
+        title: '第2课：海滩景点与市场砍价 (Mua sắm & Trả giá)',
+        subtitle: '在汉市场 (Chợ Hàn) 或滨城市场买特产时礼貌询问折扣。',
+        duration: '9 分钟',
+        videoUrl: DEMO_MP4,
+        summaryNotes:
+          '砍价神句："Giảm giá một chút được không?"（可以便宜一点吗？）。',
+        vocab: [
+          {
+            target: 'Giảm giá',
+            phonetic: '问声 + 锐声',
+            meaning: '打折 / 降价',
+            example: 'Cái này có giảm giá không?',
+            examplePhonetic: '询问是否打折',
+            exampleMeaning: '这个可以便宜点吗？',
+            enableWriting: false,
+          },
+        ],
+        dialogues: [
+          {
+            speaker: 'Khách (游客)',
+            text: 'Chị ơi, giảm giá một chút được không?',
+            phonetic: '礼貌砍价',
+            translation: '老板娘，可以便宜一点吗？',
+          },
+        ],
+        quizzes: [
+          {
+            type: 'listening',
+            question: '听录音，选择正确的中文意思：',
+            speechText: 'Giảm giá',
+            options: ['买单', '打折 / 便宜点', '打包', '退货'],
+            answerIndex: 1,
+            explanation: 'Giảm giá 意为“打折、降价”。',
           },
         ],
       },
