@@ -118,7 +118,14 @@ export default function CampaignLandingPage({ config = defaultConfig }: Campaign
         body: JSON.stringify(payload),
       });
 
+      // if (!res.ok) throw new Error('Request failed');
+
       if (!res.ok) throw new Error('Request failed');
+
+      const result = await res.json();
+      if (!result?.ok || (result.status !== 'ok' && result.status !== 'duplicate_skipped')) {
+        throw new Error(result?.error || 'Request did not hit SUBMIT_LEAD');
+      }
 
       if (!leadTrackedRef.current) {
         leadTrackedRef.current = true;
